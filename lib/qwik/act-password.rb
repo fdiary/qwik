@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -21,16 +21,16 @@ Please be careful.
     }
 
     D_PluginPassword_ja = {
-      :dt => '�p�X���[�h�ی�v���O�C��',
-      :dd => '�y�[�W���p�X���[�h�ŕی삷�邱�Ƃ��ł��܂��B',
-      :dc => "* ��
+      :dt => 'パスワード保護プラグイン',
+      :dd => 'ページをパスワードで保護することができます。',
+      :dc => "* 例
  {{password(\"a password string\")}}
-���̂悤�ȃv���O�C�����y�[�W�ɖ����ނƁA
-���̃y�[�W�̓p�X���[�h�ŕی삳��܂��B
+このようなプラグインをページに埋込むと、
+そのページはパスワードで保護されます。
 
-'''����:''' ���݂͂܂��p�X���[�h������������@��񋟂��Ă܂���B
-�����p�X���[�h��Y�ꂽ�ꍇ�́A�y�[�W��ҏW�ł��Ȃ��Ȃ�܂��̂ŁA
-�C�����Ă��������B
+'''注意:''' 現在はまだパスワードを解除する方法を提供してません。
+もしパスワードを忘れた場合は、ページを編集できなくなりますので、
+気をつけてください。
 "
     }
 

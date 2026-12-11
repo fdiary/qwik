@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -132,7 +132,7 @@ module QuickML
     private
     def make_content(key, mail, now)
       content = ''
-      mail_default_charset = 'ISO-2022-JP'
+      mail_default_charset = 'UTF-8'
       site_files_total = @site.files_total
       max_total_file_size = @config[:max_total_file_size].to_i
       max_total_warn_size = @config[:max_total_warn_size].to_i
@@ -268,10 +268,10 @@ test.
 
       # test_attach
       eq '
-{{file(Ç†.txt)}}
+{{file(„ÅÇ.txt)}}
 
 ',
-	c.attach(@site, 'FrontPage', 'Ç†.txt', 'test.')
+	c.attach(@site, 'FrontPage', '„ÅÇ.txt', 'test.')
       eq true, files.exist?('t.txt')
       #eq true, files.exist?('=82=A0.txt')
       #eq ['1-t.txt', '=82=A0.txt', 't.txt'], files.list

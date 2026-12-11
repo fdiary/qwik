@@ -222,7 +222,7 @@ if defined?($test) && $test
       server, config, memory, wreq, wres = setup_server
       wreq.path = '/'
       wres = session(config, memory, wreq, wres)
-      ok_eq("text/html; charset=Shift_JIS", wres['content-type'])
+      ok_eq("text/html; charset=UTF-8", wres['content-type'])
       ok_eq(?<, wres.body[0])
 
       teardown_server(server)
@@ -244,7 +244,7 @@ if defined?($test) && $test
       wreq.path = '/'
       wreq.request_method = 'HEAD'
       wres = session(config, memory, wreq, wres)
-      ok_eq("text/html; charset=Shift_JIS", wres['content-type'])
+      ok_eq("text/html; charset=UTF-8", wres['content-type'])
       ok_eq(?<, wres.body[0])
       teardown_server(server)
     end

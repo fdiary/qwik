@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -18,11 +18,11 @@ You see the backup list of the page.
     }
 
     D_ExtBackup_ja = {
-      :dt => '�y�[�W�E�o�b�N�A�b�v',
-      :dd => '�y�[�W�̃o�b�N�A�b�v�����邱�Ƃ��ł��܂��B',
-      :dc => "* �g����
-�ҏW��ʂ̉E���Ɂu�o�b�N�A�b�v�v�Ƃ��������N������܂��B
-���̃����N���A�y�[�W�̃o�b�N�A�b�v���X�g�����邱�Ƃ��ł��܂��B
+      :dt => 'ページ・バックアップ',
+      :dd => 'ページのバックアップを見ることができます。',
+      :dc => "* 使い方
+編集画面の右側に「バックアップ」というリンクがあります。
+そのリンクより、ページのバックアップリストを見ることができます。
 "
     }
 

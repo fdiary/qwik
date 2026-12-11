@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -27,25 +27,25 @@ class CheckHTree < Test::Unit::TestCase
   end
 
   def test_htree_to_rexml
-    str = '<p>‚ </p>'
-    ok_eq("\202\240", '‚ ') # Kanji code is SJIS.
+    str = '<p>ã‚</p>'
+    ok_eq("ã‚", 'ã‚') # Kanji code is SJIS.
     h = HTree(str)
 
     x = ''
     h.display_xml(x)
-    ok_eq("<p\n>\202\240</p\n>", x)
+    ok_eq("<p\n>ã‚</p\n>", x)
 
     r = h.to_rexml
-    ok_eq("<p>\202\240</p>", r.to_s)
-    #ok_eq("  <p>\202\240</p>", r.to_s(1))
+    ok_eq("<p>ã‚</p>", r.to_s)
+    #ok_eq("  <p>ã‚</p>", r.to_s(1))
 
     html = <<'EOT'
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html><head id='header'><title>V‹Kì¬</title><link href="/.theme/base.css" rel='stylesheet' media="screen,tv" type="text/css"/><link href="/.theme/qwiksystem/qwiksystem.css" rel='stylesheet' media="screen,tv" type="text/css"/><meta name='ROBOTS' content="NOINDEX,NOFOLLOW"/><meta content="0; url=FirstPage.edit" http-equiv='Refresh'/></head><body><div class='container'><div class='header'><div><div><h1 id="view_title">V‹Kì¬</h1></div></div></div><div class="update day"><div class='form'><div class='msg' id='msg'><h2>V‹Kì¬</h2><p>V‹Kƒy[ƒW‚ğì¬‚µ‚Ü‚µ‚½</p><p><a href="FirstPage.edit">V‹Kƒy[ƒW‚ğ•ÒW</a>‚µ‚Ä‚­‚¾‚³‚¢B</p><p><a href="FirstPage.edit">FirstPage.edit</a></p></div></div></div><div class="update day"><div class='comment'></div></div></div></body></html>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html><head id='header'><title>æ–°è¦ä½œæˆ</title><link href="/.theme/base.css" rel='stylesheet' media="screen,tv" type="text/css"/><link href="/.theme/qwiksystem/qwiksystem.css" rel='stylesheet' media="screen,tv" type="text/css"/><meta name='ROBOTS' content="NOINDEX,NOFOLLOW"/><meta content="0; url=FirstPage.edit" http-equiv='Refresh'/></head><body><div class='container'><div class='header'><div><div><h1 id="view_title">æ–°è¦ä½œæˆ</h1></div></div></div><div class="update day"><div class='form'><div class='msg' id='msg'><h2>æ–°è¦ä½œæˆ</h2><p>æ–°è¦ãƒšãƒ¼ã‚¸ã‚’ä½œæˆã—ã¾ã—ãŸ</p><p><a href="FirstPage.edit">æ–°è¦ãƒšãƒ¼ã‚¸ã‚’ç·¨é›†</a>ã—ã¦ãã ã•ã„ã€‚</p><p><a href="FirstPage.edit">FirstPage.edit</a></p></div></div></div><div class="update day"><div class='comment'></div></div></div></body></html>
 EOT
     h = HTree(html)
     r = h.to_rexml
     e = <<'EOT'
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html xmlns='http://www.w3.org/1999/xhtml'><head id='header'><title>V‹Kì¬</title><link href='/.theme/base.css' rel='stylesheet' type='text/css' media='screen,tv'/><link href='/.theme/qwiksystem/qwiksystem.css' rel='stylesheet' type='text/css' media='screen,tv'/><meta name='ROBOTS' content='NOINDEX,NOFOLLOW'/><meta content='0; url=FirstPage.edit' http-equiv='Refresh'/></head><body><div class='container'><div class='header'><div><div><h1 id='view_title'>V‹Kì¬</h1></div></div></div><div class='update day'><div class='form'><div class='msg' id='msg'><h2>V‹Kì¬</h2><p>V‹Kƒy[ƒW‚ğì¬‚µ‚Ü‚µ‚½</p><p><a href='FirstPage.edit'>V‹Kƒy[ƒW‚ğ•ÒW</a>‚µ‚Ä‚­‚¾‚³‚¢B</p><p><a href='FirstPage.edit'>FirstPage.edit</a></p></div></div></div><div class='update day'><div class='comment'/></div></div></body></html>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html xmlns='http://www.w3.org/1999/xhtml'><head id='header'><title>æ–°è¦ä½œæˆ</title><link href='/.theme/base.css' rel='stylesheet' type='text/css' media='screen,tv'/><link href='/.theme/qwiksystem/qwiksystem.css' rel='stylesheet' type='text/css' media='screen,tv'/><meta name='ROBOTS' content='NOINDEX,NOFOLLOW'/><meta content='0; url=FirstPage.edit' http-equiv='Refresh'/></head><body><div class='container'><div class='header'><div><div><h1 id='view_title'>æ–°è¦ä½œæˆ</h1></div></div></div><div class='update day'><div class='form'><div class='msg' id='msg'><h2>æ–°è¦ä½œæˆ</h2><p>æ–°è¦ãƒšãƒ¼ã‚¸ã‚’ä½œæˆã—ã¾ã—ãŸ</p><p><a href='FirstPage.edit'>æ–°è¦ãƒšãƒ¼ã‚¸ã‚’ç·¨é›†</a>ã—ã¦ãã ã•ã„ã€‚</p><p><a href='FirstPage.edit'>FirstPage.edit</a></p></div></div></div><div class='update day'><div class='comment'/></div></div></body></html>
 EOT
     ok_eq(sort_attributes(e), sort_attributes(r.to_s))
 
@@ -53,7 +53,7 @@ EOT
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html xmlns='http://www.w3.org/1999/xhtml'>
   <head id='header'>
-    <title>V‹Kì¬</title>
+    <title>æ–°è¦ä½œæˆ</title>
     <link href='/.theme/base.css' rel='stylesheet' type='text/css' media='screen,tv'/>
     <link href='/.theme/qwiksystem/qwiksystem.css' rel='stylesheet' type='text/css' media='screen,tv'/>
     <meta name='ROBOTS' content='NOINDEX,NOFOLLOW'/>
@@ -64,17 +64,17 @@ EOT
       <div class='header'>
         <div>
           <div>
-            <h1 id='view_title'>V‹Kì¬</h1>
+            <h1 id='view_title'>æ–°è¦ä½œæˆ</h1>
           </div>
         </div>
       </div>
       <div class='update day'>
         <div class='form'>
           <div class='msg' id='msg'>
-            <h2>V‹Kì¬</h2>
-            <p>V‹Kƒy[ƒW‚ğì¬‚µ‚Ü‚µ‚½</p>
+            <h2>æ–°è¦ä½œæˆ</h2>
+            <p>æ–°è¦ãƒšãƒ¼ã‚¸ã‚’ä½œæˆã—ã¾ã—ãŸ</p>
             <p>
-              <a href='FirstPage.edit'>V‹Kƒy[ƒW‚ğ•ÒW</a>‚µ‚Ä‚­‚¾‚³‚¢B</p>
+              <a href='FirstPage.edit'>æ–°è¦ãƒšãƒ¼ã‚¸ã‚’ç·¨é›†</a>ã—ã¦ãã ã•ã„ã€‚</p>
             <p>
               <a href='FirstPage.edit'>FirstPage.edit</a>
             </p>

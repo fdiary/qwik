@@ -38,7 +38,7 @@ module Qwik
 	  view_page_cache_generate(pagename)
 	end
 
-	c_simple_send(file.to_s, 'text/html; charset=Shift_JIS')
+	c_simple_send(file.to_s, 'text/html; charset=UTF-8')
 	return
       end
 
@@ -138,7 +138,7 @@ if defined?($test) && $test
       ok_title 'FrontPage'
       # But you are not logged in.
       ok_in ['Login'], "//div[@class='adminmenu']//a"
-      eq 'text/html; charset=Shift_JIS', @res.headers['Content-Type']
+      eq 'text/html; charset=UTF-8', @res.headers['Content-Type']
 
       t_without_testmode {
 	res = session('/test/') {|req|		# Do it again
@@ -148,7 +148,7 @@ if defined?($test) && $test
 	str = res.body.read
 	res.body.close		# Important.
 	assert_match(/FrontPage/, str)
-	eq 'text/html; charset=Shift_JIS', res.headers['Content-Type']
+	eq 'text/html; charset=UTF-8', res.headers['Content-Type']
       }
     end
 

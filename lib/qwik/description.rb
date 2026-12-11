@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -134,7 +134,7 @@ The header acts as the page title.
 You can link the page using the page title.
 
 For example, you can link to the TextFormat page using [[TextFormat]].
-In addition, you can use [[‘®ˆê——Ú×”Å]] to link the page.
+In addition, you can use [[æ›¸å¼ä¸€è¦§è©³ç´°ç‰ˆ]] to link the page.
 
 However, usually, please use the page ID to link the page.
 If you use page title to link to the page,

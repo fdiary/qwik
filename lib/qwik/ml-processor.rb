@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -124,12 +124,12 @@ module QuickML
     end
 
     UNSUBSCRIBE_THRESHOLD = 500
-    UNSUBSCRIBE_RE = /\A\s*(unsubscribe|bye|#\s*bye|quit|‘Þ‰ï|’E‘Þ)\s*$/s
+    UNSUBSCRIBE_RE = /\A\s*(unsubscribe|bye|#\s*bye|quit|é€€ä¼š|è„±é€€)\s*$/u
     def self.unsubscribe_requested?(body)
       return true if body.empty?
       return true if Mail.empty_body?(body)
       return false if UNSUBSCRIBE_THRESHOLD <= body.length
-      return true if UNSUBSCRIBE_RE.match(body.tosjis)
+      return true if UNSUBSCRIBE_RE.match(body.to_utf8)
       return false
     end
 
@@ -443,7 +443,7 @@ if defined?($test) && $test
       eq true, c.unsubscribe_requested?('bye')
       eq true, c.unsubscribe_requested?('#bye')
       eq true, c.unsubscribe_requested?('# bye')
-      eq true, c.unsubscribe_requested?('‘Þ‰ï')
+      eq true, c.unsubscribe_requested?('é€€ä¼š')
       eq true, c.unsubscribe_requested?('unsubscribe'+' '*488)
       eq false, c.unsubscribe_requested?('unsubscribe desu.')
       eq false, c.unsubscribe_requested?('I want to unsubscribe.')

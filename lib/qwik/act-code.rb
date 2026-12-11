@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -42,9 +42,9 @@ void main(){
     }
 
     D_PluginCode_ja = {
-      :dt => 'ƒR[ƒhEƒvƒ‰ƒOƒCƒ“',
-      :dd => 'ƒy[ƒW’†‚ÉƒR[ƒh‚ð‚¤‚ß‚±‚Þ‚Æ‚«‚ÉŽg‚¦‚Ü‚·B',
-      :dc => "* —á
+      :dt => 'ã‚³ãƒ¼ãƒ‰ãƒ»ãƒ—ãƒ©ã‚°ã‚¤ãƒ³',
+      :dd => 'ãƒšãƒ¼ã‚¸ä¸­ã«ã‚³ãƒ¼ãƒ‰ã‚’ã†ã‚ã“ã‚€ã¨ãã«ä½¿ãˆã¾ã™ã€‚',
+      :dc => "* ä¾‹
  {{code
  puts \"hello, world!\"
  puts \"hello, qwik users!\"

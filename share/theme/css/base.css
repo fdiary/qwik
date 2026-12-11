@@ -1,4 +1,4 @@
-@charset "Shift_JIS";
+@charset "UTF-8";
 
 /* Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
    This is free software with ABSOLUTELY NO WARRANTY.
@@ -131,7 +131,7 @@ span.plg_error strong {
   background: transparent;
   border: 0;
   line-height: 1.05;
-  font-family: "‚l‚r ‚oƒSƒVƒbƒN";	/* IMPORTANT */
+  font-family: "ï¼­ï¼³ ï¼°ã‚´ã‚·ãƒƒã‚¯";	/* IMPORTANT */
 }
 
 /* ========== act-calc */
@@ -383,7 +383,7 @@ div.mcomment td {
 }
 div.mcomment div.msg {
   line-height: 1.05;
-  font-family: "‚l‚r ‚oƒSƒVƒbƒN",sans-serif;
+  font-family: "ï¼­ï¼³ ï¼°ã‚´ã‚·ãƒƒã‚¯",sans-serif;
 }
 
 /* ========== act-member */
@@ -725,14 +725,14 @@ table.qrcode {
 @media print {
   body, p, dl, ul, ol, table, td, tr, blockquote {
     font-family:
-		"ƒqƒ‰ƒMƒm–¾’©‘Ì2"
-		"×–¾’©‘Ì"
-		"‚l‚r ‚o–¾’©"
+		"ãƒ’ãƒ©ã‚®ãƒæ˜æœä½“2"
+		"ç´°æ˜æœä½“"
+		"ï¼­ï¼³ ï¼°æ˜æœ"
 		serif ! important;
     background: transparent ! important;
   }
   h1, h2, h3, h4, em, strong, th {
-    font-family: Osaka,"‚l‚r ‚oƒSƒVƒbƒN",sans-serif ! important;
+    font-family: Osaka,"ï¼­ï¼³ ï¼°ã‚´ã‚·ãƒƒã‚¯",sans-serif ! important;
     font-weight: normal ! important;
     background: transparent ! important;
   }

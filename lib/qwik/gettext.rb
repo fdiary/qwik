@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -43,8 +43,8 @@ if defined?($test) && $test
       set_catalog(catalog_ja)
 
       # test_gettext_ja
-      t.assert_equal 'Ç±ÇÒÇ…ÇøÇÕ', gettext('hello')
-      t.assert_equal 'Ç±ÇÒÇ…ÇøÇÕ', _('hello')
+      t.assert_equal '„Åì„Çì„Å´„Å°„ÅØ', gettext('hello')
+      t.assert_equal '„Åì„Çì„Å´„Å°„ÅØ', _('hello')
     end
   end
 

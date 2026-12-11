@@ -210,19 +210,19 @@ if defined?($test) && $test
       dir, files = setup_files
 
       # test_with_japanese_filename
-      files.fput("\202\240.txt", 't')
+      files.fput("あ.txt", 't')
       ok_eq(["\343\201\202.txt"], files.list)
-      ok_eq(true, files.exist?("\202\240.txt"))
+      ok_eq(true, files.exist?("あ.txt"))
 
       # test_with_japanese_filename_twice
-      files.fput("\202\240.txt", 't2')	# with same name.
+      files.fput("あ.txt", 't2')	# with same name.
       ok_eq(["1-\343\201\202.txt", "\343\201\202.txt"], files.list)
-      ok_eq(true, files.exist?("1-\202\240.txt"))
+      ok_eq(true, files.exist?("1-あ.txt"))
 
-      files.delete("\202\240.txt")
-      ok_eq(false, files.exist?("\202\240.txt"))
-      files.delete("1-\202\240.txt")
-      ok_eq(false, files.exist?("1-\202\240.txt"))
+      files.delete("あ.txt")
+      ok_eq(false, files.exist?("あ.txt"))
+      files.delete("1-あ.txt")
+      ok_eq(false, files.exist?("1-あ.txt"))
 
       teardown_files(dir)
     end

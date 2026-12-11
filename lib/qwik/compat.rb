@@ -108,19 +108,9 @@ class String
   end
   alias collect map unless method_defined?(:collect)
 
-  # Ruby 1.8 counted bytes by default ($KCODE was 'NONE').  A lot of the
-  # legacy code depends on that, while qwikWeb provides mb_length when it
-  # really wants a character count.
-  unless method_defined?(:__qwik_original_size)
-    alias __qwik_original_size size
-    alias __qwik_original_length length
-    def size
-      bytesize
-    end
-    def length
-      bytesize
-    end
-  end
+  # Ruby 1.8 counted bytes by default ($KCODE was 'NONE').  The data is
+  # UTF-8 now, so keep character semantics; code that needs a byte count
+  # uses bytesize or mb_length explicitly.
 
   # Concatenating Strings with different encodings used to be a simple
   # byte concatenation.  Modern Ruby raises instead, so fall back to the
@@ -173,14 +163,10 @@ class Object
   end
 end
 
-# qwikWeb stores its pages in Shift_JIS, and its source files are also
-# encoded in Shift_JIS.  Use Windows-31J for both so that literals and
-# data read from files share one ASCII-compatible encoding.
-begin
-  Encoding.default_external = Encoding::Windows_31J
-rescue ArgumentError
-  Encoding.default_external = Encoding::SHIFT_JIS
-end
+# qwikWeb now uses UTF-8 internally.  Files written by older versions
+# are still Shift_JIS; they are converted when they are read.
+Encoding.default_external = Encoding::UTF_8
+Encoding.default_internal = nil
 
 begin
   require 'timeout'

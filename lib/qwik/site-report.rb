@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -89,7 +89,7 @@ module Qwik
 	begin
 	  sm.send(mail)
 	rescue => e
-	  p 'error '+e
+	  p e
 	end
       }
       self.delete('_SiteChanged')		# Destructive.
@@ -131,8 +131,8 @@ module Qwik
 
       lang = get_lang
       if lang == 'ja'
-	mail[:subject] = "#{siteurl} ƒŒƒ|[ƒg"
-	mail[:content] = "#{siteurl} ‚É‚¨‚¯‚éA–{“ú‚Ì•ÒW‹L˜^‚Å‚·B\n\n#{rep}"
+	mail[:subject] = "#{siteurl} ãƒ¬ãƒãƒ¼ãƒˆ"
+	mail[:content] = "#{siteurl} ã«ãŠã‘ã‚‹ã€æœ¬æ—¥ã®ç·¨é›†è¨˜éŒ²ã§ã™ã€‚\n\n#{rep}"
       end
 
       return mail
@@ -227,8 +227,8 @@ test', mail[:content]
       mail = @site.generate_report_mail('user@e.com', 'test')
       eq 'test@q.example.com', mail[:from]
       eq 'user@e.com', mail[:to]
-      eq 'http://example.com/test/ ƒŒƒ|[ƒg', mail[:subject]
-      eq 'http://example.com/test/ ‚É‚¨‚¯‚éA–{“ú‚Ì•ÒW‹L˜^‚Å‚·B
+      eq 'http://example.com/test/ ãƒ¬ãƒãƒ¼ãƒˆ', mail[:subject]
+      eq 'http://example.com/test/ ã«ãŠã‘ã‚‹ã€æœ¬æ—¥ã®ç·¨é›†è¨˜éŒ²ã§ã™ã€‚
 
 test', mail[:content]
 
@@ -265,12 +265,12 @@ test', mail[:content]
       header =
 "From: test@q.example.com
 To: user@e.com
-Subject: http://example.com/test/ =?ISO-2022-JP?B?GyRCJWwlXSE8JUgbKEI=?=
-Content-Type: text/plain; charset=\"ISO-2022-JP\"
+Subject: http://example.com/test/ =?UTF-8?B?44Os44Od44O844OI?=
+Content-Type: text/plain; charset=\"UTF-8\"
 
 "
       body =
-'http://example.com/test/ ‚É‚¨‚¯‚éA–{“ú‚Ì•ÒW‹L˜^‚Å‚·B
+'http://example.com/test/ ã«ãŠã‘ã‚‹ã€æœ¬æ—¥ã®ç·¨é›†è¨˜éŒ²ã§ã™ã€‚
 
 09:00 user@e... save http://example.com/test/1.html
 09:00 anonymous save http://example.com/test/1.html

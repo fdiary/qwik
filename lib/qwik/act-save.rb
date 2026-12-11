@@ -180,11 +180,11 @@ if defined?($test) && $test
       ok_in(['Edit | FrontPage'], 'title')
       assert_attr({:action=>'FrontPage.save', :method=>'POST'}, 'form')
       #ok_in(/^\* FrontPage/, '//textarea')
-      ok_xp([:input, {:value=>'dae58ef7afd29544c7196b4cbde04902',
+      ok_xp([:input, {:value=>'a35c3d7d81bc530349f2771cd20e71d2',
 		:type=>'hidden',  :name=>'md5hex'}], '//input')
       e = @res.body.get_path('//input')
       md5hex = e[1][:value]
-      ok_eq('dae58ef7afd29544c7196b4cbde04902', md5hex)
+      ok_eq('a35c3d7d81bc530349f2771cd20e71d2', md5hex)
       ok_xp([:input, {:value=>'Save', :type=>'submit',
 		:class=>'submit', :name=>'save'}],
 	    '//input[2]')

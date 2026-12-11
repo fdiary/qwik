@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -32,7 +32,7 @@ Subject: This is an inline test.
 --Multipart_Thu_Apr_14_21:22:30_2005-1
 Content-Type: text/plain; charset=ISO-2022-JP
 
-サンプル.jpgを添付してみます。
+繧ｵ繝ｳ繝励Ν.jpg繧呈ｷｻ莉倥＠縺ｦ縺ｿ縺ｾ縺吶�
 --Multipart_Thu_Apr_14_21:22:30_2005-1
 Content-Type: image/jpeg
 Content-Disposition: inline; filename=\"sample.jpg\"
@@ -50,7 +50,7 @@ AAAAAElFTkSuQmCC
     ok_eq('This is an inline test.', page.get_title)
     ok_eq("* This is an inline test.
 {{mail(bob@example.net,0)
-サンプル.jpgを添付してみます。
+繧ｵ繝ｳ繝励Ν.jpg繧呈ｷｻ莉倥＠縺ｦ縺ｿ縺ｾ縺吶�
 
 {{file(sample.jpg)}}
 }}

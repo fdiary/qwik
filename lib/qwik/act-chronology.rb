@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -17,10 +17,10 @@ Please go [[.chronology]] page to see the chronology of this site.
     }
 
     D_ExtChronology_ja = {
-      :dt => '�N�\�@�\ ',
-      :dd => "�T�C�g�̃y�[�W�����쐬����A�ҏW����Ă����̂����ꗗ�ł��܂��B",
-      :dc => '* �g����
-[[.chronology]]�y�[�W�ŁA���̃T�C�g�̔N�\���\�����܂��B
+      :dt => '年表機能 ',
+      :dd => "サイトのページがいつ作成され、編集されてきたのかを一覧できます。",
+      :dc => '* 使い方
+[[.chronology]]ページで、このサイトの年表が表示さます。
 '
     }
 

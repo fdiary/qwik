@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -34,7 +34,7 @@ if defined?($test) && $test
       html = html {[
 	  head {[
 	      contenttype("text/html; charset=SHIFT_JIS"),
-	      title {"タイトル"},
+	      title {"繧ｿ繧､繝医Ν"},
 	      stylesheet('style.css')
 	    ]},
 	  body {[
@@ -46,7 +46,7 @@ if defined?($test) && $test
 	      img('new.gif', 'new')
 	    ]}
         ]}
-      ok_eq("<html><head><meta content=\"text/html; charset=SHIFT_JIS\" http-equiv=\"Content-Type\"/><title>タイトル</title><link href=\"style.css\" rel=\"stylesheet\" type=\"text/css\"/></head><body><pre><b>world</b>hello</pre><pre>This is <b>bold</b> text.</pre><pre>This is <i>italic</i> text.</pre><p>This is <a href=\"hoge\">anchor</a> text.</p><p>This is <a href=\"hoge\">anchor</a> text.</p><img src=\"new.gif\" alt=\"new\"/></body></html>", html.format_xml)
+      ok_eq("<html><head><meta content=\"text/html; charset=SHIFT_JIS\" http-equiv=\"Content-Type\"/><title>繧ｿ繧､繝医Ν</title><link href=\"style.css\" rel=\"stylesheet\" type=\"text/css\"/></head><body><pre><b>world</b>hello</pre><pre>This is <b>bold</b> text.</pre><pre>This is <i>italic</i> text.</pre><p>This is <a href=\"hoge\">anchor</a> text.</p><p>This is <a href=\"hoge\">anchor</a> text.</p><img src=\"new.gif\" alt=\"new\"/></body></html>", html.format_xml)
     end
   end
 
@@ -127,7 +127,7 @@ if defined?($test) && $test
       html = g.html {[
 	  g.head {[
 	      g.contenttype("text/html; charset=SHIFT_JIS"),
-	      g.title {"タイトル"},
+	      g.title {"繧ｿ繧､繝医Ν"},
 	      g.stylesheet('style.css')
 	    ]},
 	  g.body {[
@@ -139,14 +139,14 @@ if defined?($test) && $test
 	      g.img('new.gif', 'new')
 	    ]}
 	]}
-      ok("<html><head><meta content=\"text/html; charset=SHIFT_JIS\" http-equiv=\"Content-Type\"/><title>タイトル</title><link href=\"style.css\" rel=\"stylesheet\" type=\"text/css\"/></head><body><pre><b>world</b>hello</pre><pre>This is <b>bold</b> text.</pre><pre>This is <i>italic</i> text.</pre><p>This is <a href=\"hoge\">anchor</a> text.</p><p>This is <a href=\"hoge\">anchor</a> text.</p><img src=\"new.gif\" alt=\"new\"/></body></html>", html)
+      ok("<html><head><meta content=\"text/html; charset=SHIFT_JIS\" http-equiv=\"Content-Type\"/><title>繧ｿ繧､繝医Ν</title><link href=\"style.css\" rel=\"stylesheet\" type=\"text/css\"/></head><body><pre><b>world</b>hello</pre><pre>This is <b>bold</b> text.</pre><pre>This is <i>italic</i> text.</pre><p>This is <a href=\"hoge\">anchor</a> text.</p><p>This is <a href=\"hoge\">anchor</a> text.</p><img src=\"new.gif\" alt=\"new\"/></body></html>", html)
 
       ok_eq(<<'EOT'.chomp, html.format_xml(0))
 <html
 ><head
 ><meta content="text/html; charset=SHIFT_JIS" http-equiv="Content-Type"
 /><title
->タイトル</title
+>繧ｿ繧､繝医Ν</title
 ><link href="style.css" rel='stylesheet' type="text/css"
 /></head
 ><body

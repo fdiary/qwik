@@ -75,7 +75,7 @@ if defined?($test) && $test
 
       xml = Modulobe::Sample::MODEL_WITH_JNAME
       w = c.parse_xml(xml)
-      ok_eq(["\202\240 ", "\202\242 ", "\202\244\n"], c.extract_info(w))
+      ok_eq(["あ ", "い ", "う\n"], c.extract_info(w))
     end
   end
 end

@@ -3,6 +3,26 @@
 - ruby 3.0 or higher (tested with ruby 3.3)
 - the htree and rubyzip gems
 
+qwikWeb stores pages and sends mail as UTF-8.
+
+* Upgrading from a Shift_JIS version
+
+Older versions stored pages in Shift_JIS and sent mail in
+ISO-2022-JP.  Old data is still read correctly (it is converted when
+read), but converting it once is recommended.  Stop the server, back
+up your data, then run:
+
+ % qwikweb-convert-charset --backup /var/backups/qwik-sjis \
+     /var/lib/qwik/data /var/lib/qwik/grave
+
+The tool converts text files to UTF-8 and leaves binary attachments
+and already-converted files untouched.  If a data directory contains
+old files whose bytes happen to be valid UTF-8, put a
+'.legacy_charset' marker file in the directory first (or pass
+--force-legacy) so that everything is treated as Shift_JIS; the
+marker is removed after a successful conversion.  Delete the
+generated '.cache' directories afterwards; they are rebuilt.
+
 * Install
 
  % sudo ruby setup.rb

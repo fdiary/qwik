@@ -1,0 +1,152 @@
+#!/usr/bin/env ruby
+#
+# Convert qwikWeb data written by older versions (Shift_JIS/CP932)
+# to UTF-8.
+#
+# Usage:
+#   qwikweb-convert-charset [options] DIR...
+#
+# Example:
+#   qwikweb-convert-charset --backup /var/backups/qwik-sjis \
+#       /var/lib/qwik/data /var/lib/qwik/grave
+#
+# A '.legacy_charset' marker in a directory forces every text file below
+# it to be treated as Shift_JIS, even if its bytes happen to be valid
+# UTF-8.  The marker is removed after the conversion.  qwikWeb's
+# FileSystemDB uses the same marker when reading un-migrated data.
+#
+# Files which are already UTF-8, which contain NUL bytes, or which do
+# not decode as Shift_JIS text are left untouched (attachments and other
+# binary files are safe).
+#
+# Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
+# This is free software with ABSOLUTELY NO WARRANTY.
+# You can redistribute it and/or modify it under the terms of the GNU GPL 2.
+
+require 'fileutils'
+require 'optparse'
+
+MARKER = '.legacy_charset'
+
+$options = {
+  :backup => nil,
+  :force_legacy => false,
+  :dry_run => false,
+  :quiet => false,
+}
+
+parser = OptionParser.new {|opts|
+  opts.banner = "Usage: #{File.basename($0)} [options] DIR..."
+  opts.on('--backup DIR', 'Copy original files below DIR') {|v| $options[:backup] = v }
+  opts.on('--force-legacy', "Treat all text as Shift_JIS (like #{MARKER})") { $options[:force_legacy] = true }
+  opts.on('--dry-run', 'Show what would be converted') { $options[:dry_run] = true }
+  opts.on('-q', '--quiet', 'Do not print each file') { $options[:quiet] = true }
+  opts.on('-h', '--help', 'Show this message') { puts opts; exit 0 }
+}
+begin
+  parser.parse!(ARGV)
+rescue OptionParser::ParseError => e
+  $stderr.puts e.message
+  $stderr.puts parser
+  exit 1
+end
+if ARGV.empty?
+  $stderr.puts parser
+  exit 1
+end
+
+# Return the UTF-8 text if +str+ looks like Shift_JIS text, nil otherwise.
+def legacy_text(str)
+  return nil if str.include?("\0")
+  utf8 = str.dup.force_encoding(Encoding::UTF_8)
+  return nil if utf8.valid_encoding?
+  begin
+    text = str.dup.force_encoding(Encoding::Windows_31J).encode(Encoding::UTF_8)
+  rescue EncodingError
+    return nil
+  end
+  # Reject binary data which happens to decode.
+  return nil if text =~ /[\x00-\x08\x0b\x0c\x0e-\x1f]/
+  return text
+end
+
+def backup_path(path)
+  dir = File.expand_path(File.dirname(path)).sub(%r{\A/}, '')
+  File.join($options[:backup], dir, File.basename(path))
+end
+
+$converted = 0
+$skipped = 0
+$failed = []
+
+ARGV.each {|dir|
+  dir = File.expand_path(dir)
+  if ! File.directory?(dir)
+    $stderr.puts "not a directory: #{dir}"
+    next
+  end
+
+  marker = File.join(dir, MARKER)
+  force = $options[:force_legacy] || File.exist?(marker)
+
+  Dir.glob(File.join(dir, '**', '*'), File::FNM_DOTMATCH).sort.each {|path|
+    next if ! File.file?(path)
+    next if File.basename(path) == MARKER
+    next if path.split('/').include?('.cache')
+    # Attached files are opaque user data; never convert them.
+    next if path.split('/').any? {|part| part.end_with?('.files') }
+    next if $options[:backup] && path.start_with?(File.expand_path($options[:backup]) + '/')
+
+    data = File.binread(path)
+    if force
+      begin
+        text = data.dup.force_encoding(Encoding::Windows_31J).encode(Encoding::UTF_8)
+      rescue EncodingError
+        text = nil
+      end
+      text = nil if text && text.include?("\0")
+    else
+      text = legacy_text(data)
+    end
+
+    if text.nil?
+      $skipped += 1
+      next
+    end
+
+    puts "#{path}" unless $options[:quiet]
+    $converted += 1
+    next if $options[:dry_run]
+
+    if $options[:backup]
+      bp = backup_path(path)
+      FileUtils.mkdir_p(File.dirname(bp))
+      FileUtils.cp(path, bp)
+    end
+
+    tmp = path + '.charset-tmp'
+    begin
+      # qwikWeb uses the file timestamp as the page's modification time,
+      # so keep the metadata of the original file.
+      stat = File.stat(path)
+      File.binwrite(tmp, text)
+      File.chmod(stat.mode & 07777, tmp)
+      File.utime(stat.atime, stat.mtime, tmp)
+      File.rename(tmp, path)
+    rescue SystemCallError => e
+      $failed << [path, e]
+      File.unlink(tmp) if File.exist?(tmp)
+    end
+  }
+
+  if force && File.exist?(marker) && ! $options[:dry_run] && $failed.empty?
+    File.unlink(marker)
+  end
+}
+
+puts "#{$converted} file(s) converted, #{$skipped} skipped" +
+  ($options[:dry_run] ? ' (dry run)' : '')
+$failed.each {|path, e|
+  $stderr.puts "failed: #{path}: #{e.message}"
+}
+exit($failed.empty? ? 0 : 1)

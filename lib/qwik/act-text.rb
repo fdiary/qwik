@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -41,12 +41,12 @@ if defined?($test) && $test
     end
 
     def test_plg_text
-      ok_day([[:h2, {:id=>'8f03c3a6dbec1d0f1a5af60947b7b052'}, 'Ç†'],
+      ok_day([[:h2, {:id=>'8c0c3027e3cfc3d644caab3847a505b0'}, '„ÅÇ'],
 	       [:div, {:class=>'body'}, [:div, {:class=>'section'}, []]]],
-	     "{{text\n* Ç†\n}}")
-      ok_day([[:h2, {:id=>'7657b04993b557a2ee9b36bf280a3ec4'}, 'Ç¢'],
+	     "{{text\n* „ÅÇ\n}}")
+      ok_day([[:h2, {:id=>'655dcb0e6519c34baf6d9d53e1932389'}, '„ÅÑ'],
 	       [:div, {:class=>'body'}, [:div, {:class=>'section'}, []]]],
-	     "{{text\n* Ç¢\n}}")
+	     "{{text\n* „ÅÑ\n}}")
       ok_wi([:p, '<'], "{{text\n<\n}}")
       @site['1'].delete
       @site.erase_all

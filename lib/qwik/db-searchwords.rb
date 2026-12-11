@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2009 AIST, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -183,7 +183,7 @@ if defined?($test) && $test
       assert_equal 2, ems[1].count
 
       # put Jpanaese name
-      word = "ÇŸÇ∞"
+      word = "„Åª„Åí"
       db.put(word)
       ems = db.get
       assert_equal 3, ems.size

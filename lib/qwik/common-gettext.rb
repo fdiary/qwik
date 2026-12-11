@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -45,7 +45,7 @@ if defined?($test) && $test
 
       accept_languages = ['ja']
       @action.init_catalog(@memory.catalog, accept_languages)
-      ok_eq('Ç±ÇÒÇ…ÇøÇÕ', @action._('hello'))
+      ok_eq('„Åì„Çì„Å´„Å°„ÅØ', @action._('hello'))
     end
   end
 end

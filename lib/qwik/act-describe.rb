@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -22,13 +22,13 @@ You can see the list below.
     }
 
     NotNecessary_D_ExtDescribe_ja = {
-      :dt => '�@�\����',
-      :dd => 'qwikWeb�̋@�\���������邱�Ƃ��ł��܂��B',
-      :dc => '* ��
+      :dt => '機能説明',
+      :dd => 'qwikWebの機能説明を見ることができます。',
+      :dc => '* 例
  [[QwikWeb.describe]]
 [[QwikWeb.describe]]
 
-�@�\�����̈ꗗ�́A���̉��ɂ��Ă��܂��B
+機能説明の一覧は、この下についてきます。
 '
     }
 

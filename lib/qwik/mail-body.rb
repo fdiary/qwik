@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -53,10 +53,14 @@ module QuickML
 
     # ==================== Class methods.
     def self.empty_body?(body)
-      return false if 100 < body.length
-      # Substitute spaces in Shift_JIS to ordinaly spaces.
-      body = body.tosjis.gsub("\201@") { ' ' }
-      return true if /\A\s*\Z/s =~ body
+      body = body.to_utf8
+      # Count two columns for a non-ASCII character, as the old
+      # Shift_JIS byte count did.
+      width = body.each_char.inject(0) {|n, c| n + (c.ascii_only? ? 1 : 2) }
+      return false if 100 < width
+      # Substitute ideographic spaces to ordinaly spaces.
+      body = body.gsub("\u3000") { ' ' }
+      return true if /\A\s*\Z/ =~ body
       return false
     end
 
@@ -132,14 +136,14 @@ if defined?($test) && $test
 
       # test_empty_body?
       #ok_eq(false, mail.empty_body?)
-      ok_eq("\201@", '�@')
+      ok_eq("　", '　')
       ok_eq(true, c.empty_body?(''))
       ok_eq(true, c.empty_body?(' '))
       ok_eq(true, c.empty_body?(' '*100))
       ok_eq(true, c.empty_body?("\n"*100))
       ok_eq(true, c.empty_body?("\t"*100))
-      ok_eq(true, c.empty_body?("\201@"*50))
-      ok_eq(false, c.empty_body?("\201@"*100))
+      ok_eq(true, c.empty_body?("　"*50))
+      ok_eq(false, c.empty_body?("　"*100))
       ok_eq(false, c.empty_body?(' '*101))
       ok_eq(false, c.empty_body?('a'))
 

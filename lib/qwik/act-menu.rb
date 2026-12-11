@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -43,9 +43,9 @@ module Qwik
     }
 
     D_PluginMenu_ja = {
-      :dt => 'ƒƒjƒ…[Eƒvƒ‰ƒOƒCƒ“',
-      :dd => 'ƒvƒ‹ƒ_ƒEƒ“Œ^ƒƒjƒ…[‚ðì‚ê‚Ü‚·B',
-      :dc => "* —á
+      :dt => 'ãƒ¡ãƒ‹ãƒ¥ãƒ¼ãƒ»ãƒ—ãƒ©ã‚°ã‚¤ãƒ³',
+      :dd => 'ãƒ—ãƒ«ãƒ€ã‚¦ãƒ³åž‹ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’ä½œã‚Œã¾ã™ã€‚',
+      :dc => "* ä¾‹
 {{hmenu
 - [[Yahoo!|http://www.yahoo.co.jp/]]
 -- [[map|http://map.yahoo.co.jp/]]

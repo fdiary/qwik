@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -37,7 +37,7 @@ module Qwik
 "From: #{efrom}
 To: #{eto}
 Subject: #{esubject}
-Content-Type: text/plain; charset=\"ISO-2022-JP\"
+Content-Type: text/plain; charset=\"UTF-8\"
 
 #{body}
 "
@@ -195,7 +195,7 @@ if defined?($test) && $test
       assert_equal "From: from@example.com
 To: to@example.com
 Subject: subject
-Content-Type: text/plain; charset=\"ISO-2022-JP\"
+Content-Type: text/plain; charset=\"UTF-8\"
 
 content
 ",
@@ -204,8 +204,8 @@ content
       mail = {
 	:from    => 'from@example.com',
 	:to      => 'to@example.com',
-	:subject => '‘è–¼',
-	:content => '–{•¶',
+	:subject => 'é¡Œå',
+	:content => 'æœ¬æ–‡',
       }
       assert_equal "From: from@example.com
 To: to@example.com

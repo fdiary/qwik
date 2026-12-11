@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -137,7 +137,7 @@ Content-Type: Multipart/Mixed;
 Content-Type: Text/Plain; charset=iso-2022-jp
 Content-Transfer-Encoding: 7bit
 
-ÇƒÇ∑Ç∆
+„Å¶„Åô„Å®
 ----Next_Part(Wed_Oct_16_19:21:12_2002_747)--
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
@@ -183,7 +183,7 @@ EOF
       message = <<'EOF'
 Content-Type: text/plain; charset=ISO-2022-JP
 
-ì˙ñ{åÍÇ≈Ç∑ÇÊ
+Êó•Êú¨Ë™û„Åß„Åô„Çà
 EOF
       sendmail(from, 'test@example.com',
 	       "=?iso-2022-jp?B?GyRCJEYkOSRIGyhC?="){message}

@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -17,9 +17,9 @@ module Qwik
     }
 
     D_PluginCounter_ja = {
-      :dt => 'ƒJƒEƒ“ƒ^[Eƒvƒ‰ƒOƒCƒ“',
-      :dd => 'ƒAƒNƒZƒXƒJƒEƒ“ƒ^[‚ð–„‚ßž‚Þ‚±‚Æ‚ª‚Å‚«‚Ü‚·B',
-      :dc => '* —á
+      :dt => 'ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ãƒ»ãƒ—ãƒ©ã‚°ã‚¤ãƒ³',
+      :dd => 'ã‚¢ã‚¯ã‚»ã‚¹ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ã‚’åŸ‹ã‚è¾¼ã‚€ã“ã¨ãŒã§ãã¾ã™ã€‚',
+      :dc => '* ä¾‹
  {{counter}}
 {{counter}}
 '
@@ -40,7 +40,7 @@ border: 0;
       couner_num = counter_increment_count
       new_counter_str = couner_num.to_s
 
-      @res['Content-Type'] = 'text/html; charset=Shift_JIS'
+      @res['Content-Type'] = 'text/html; charset=UTF-8'
       @res.body = [:html,
 	[:head,
 	  [:title, 'counter'],

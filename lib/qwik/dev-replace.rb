@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -49,7 +49,7 @@ def main
 
     replace, newcontent, dryrun = replace_content_by_line(content, dryrun) {
       if last_fname != fname
-	puts "Å°#{fname}"
+	puts "‚ñ†#{fname}"
 	last_fname = fname
       end
     }

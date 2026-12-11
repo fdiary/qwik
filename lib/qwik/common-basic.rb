@@ -24,7 +24,7 @@ module Qwik
       @res.status = status
     end
 
-    def c_set_contenttype(contenttype="text/html; charset=Shift_JIS")
+    def c_set_contenttype(contenttype="text/html; charset=UTF-8")
       @res['Content-Type'] = contenttype
     end
     alias c_set_html c_set_contenttype
@@ -92,7 +92,7 @@ if defined?($test) && $test
 
       # test_c_set_contenttype
       @action.c_set_contenttype
-      ok_eq("text/html; charset=Shift_JIS", res['Content-Type'])
+      ok_eq("text/html; charset=UTF-8", res['Content-Type'])
 
       # test_c_set_no_cache
       @action.c_set_no_cache

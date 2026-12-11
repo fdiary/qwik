@@ -546,7 +546,7 @@ WemaEnvironment.prototype = {
 
 // ============================== WemaHelp
 function wema_create_help_window() {
-  var str = '<div id="help" class="wema"><div class="menubar"><span class="handle">help</span><span class="close"><a href="javascript:wema_help_hide()">X</a></span></div><div class="cont"><h2>�tⳋ@�\�w���v</h2><h3>���j���[</h3><table><tr><td>new</td><td>�V�K�tⳂ��쐬</td></tr><tr><td>help</td><td>���̃E�B���h�E��\��</td></tr></table><p>�E��́~���N���b�N���ĕ��܂�</p><h3>�tⳃR���g���[��</h3><table><tr><td>set</td><td>�tⳂ���ʏ�œ������Ă���<br/>�uset�v�������āC���̏ꏊ�ɌŒ�</td></tr><tr><td>edit</td><td>�tⳂ̓��e��ҏW</td></tr><tr><td>link</td><td>���̕tⳂɐ��Ōq�������V�K�tⳂ��쐬</td></tr></table><h3>�ҏW���</h3><p>�e�L�X�g�G���A�ɕtⳂ̕��������͂��C<br/>�u�������݁v�{�^���������Ă��������D</p><p>�tⳂ���������ɂ́C�e�L�X�g�G���A��<br/>�S���������Ă���ۑ����Ă��������D</p></div></div>';
+  var str = '<div id="help" class="wema"><div class="menubar"><span class="handle">help</span><span class="close"><a href="javascript:wema_help_hide()">X</a></span></div><div class="cont"><h2>付箋機能ヘルプ</h2><h3>メニュー</h3><table><tr><td>new</td><td>新規付箋を作成</td></tr><tr><td>help</td><td>このウィンドウを表示</td></tr></table><p>右上の×をクリックして閉じます</p><h3>付箋コントロール</h3><table><tr><td>set</td><td>付箋を画面上で動かしてから<br/>「set」を押して，その場所に固定</td></tr><tr><td>edit</td><td>付箋の内容を編集</td></tr><tr><td>link</td><td>その付箋に線で繋がった新規付箋を作成</td></tr></table><h3>編集画面</h3><p>テキストエリアに付箋の文字列を入力し，<br/>「書き込み」ボタンを押してください．</p><p>付箋を消去するには，テキストエリアを<br/>全部消去してから保存してください．</p></div></div>';
   document.write(str);
 }
 

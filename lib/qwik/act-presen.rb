@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -29,24 +29,24 @@ by Mr. Eric Meyer for this presentation mode.  Thank you very much.
     }
 
     D_ExtPresen_ja = {
-      :dt => 'ƒvƒŒƒ[ƒ“Eƒ‚[ƒh',
-      :dd => 'ƒvƒŒƒ[ƒ“Eƒ‚[ƒh‚Å•\¦‚µ‚Ü‚·B',
-      :dc => '* g‚¢•û
+      :dt => 'ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ»ãƒ¢ãƒ¼ãƒ‰',
+      :dd => 'ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ»ãƒ¢ãƒ¼ãƒ‰ã§è¡¨ç¤ºã—ã¾ã™ã€‚',
+      :dc => '* ä½¿ã„æ–¹
  [[FrontPage.presen]]
 [[FrontPage.presen]]
-‚±‚ÌƒŠƒ“ƒN‚ğ‚½‚Ç‚é‚ÆAFrontPage‚ğƒvƒŒƒ[ƒ“Eƒ‚[ƒh‚Å•\¦‚µ‚Ü‚·B
+ã“ã®ãƒªãƒ³ã‚¯ã‚’ãŸã©ã‚‹ã¨ã€FrontPageã‚’ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ»ãƒ¢ãƒ¼ãƒ‰ã§è¡¨ç¤ºã—ã¾ã™ã€‚
  {{presen}}
-‚ ‚éƒy[ƒW‚ğƒvƒŒƒ[ƒ“Eƒ‚[ƒh‚É‚·‚éƒŠƒ“ƒN‚ğ•\¦‚µ‚½‚¢ê‡‚ÍA
-‚±‚Ìƒvƒ‰ƒOƒCƒ“‚ğ‚²—˜—p‰º‚³‚¢B
-** ƒvƒŒƒ[ƒ“ƒe[ƒ}w’è
+ã‚ã‚‹ãƒšãƒ¼ã‚¸ã‚’ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ»ãƒ¢ãƒ¼ãƒ‰ã«ã™ã‚‹ãƒªãƒ³ã‚¯ã‚’è¡¨ç¤ºã—ãŸã„å ´åˆã¯ã€
+ã“ã®ãƒ—ãƒ©ã‚°ã‚¤ãƒ³ã‚’ã”åˆ©ç”¨ä¸‹ã•ã„ã€‚
+** ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ†ãƒ¼ãƒæŒ‡å®š
  {{presen_theme(qwikblack)}}
-‚±‚Ì‚æ‚¤‚É‚µ‚ÄAƒvƒŒƒ[ƒ“ƒe[ƒ}‚ğw’è‚Å‚«‚Ü‚·B
+ã“ã®ã‚ˆã†ã«ã—ã¦ã€ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ†ãƒ¼ãƒã‚’æŒ‡å®šã§ãã¾ã™ã€‚
 {{presen_theme_list}}
-‚±‚Ìˆê——‚Ì’†‚©‚ç‘I‚×‚Ü‚·B
-* Š´Ó
-ƒvƒŒƒ[ƒ“Eƒ‚[ƒh‚É‚ÍAEric Meyer‚É‚æ‚é
+ã“ã®ä¸€è¦§ã®ä¸­ã‹ã‚‰é¸ã¹ã¾ã™ã€‚
+* æ„Ÿè¬
+ãƒ—ãƒ¬ã‚¼ãƒ³ãƒ»ãƒ¢ãƒ¼ãƒ‰ã«ã¯ã€Eric Meyeræ°ã«ã‚ˆã‚‹
 [[S5: A Simple Standards-Based Slide Show System|http://www.meyerweb.com/eric/tools/s5/]]
-‚ğg‚í‚¹‚Ä‚¢‚½‚¾‚¢‚Ä‚¨‚è‚Ü‚·B‚Ç‚¤‚à‚ ‚è‚ª‚Æ‚¤‚²‚´‚¢‚Ü‚·B
+ã‚’ä½¿ã‚ã›ã¦ã„ãŸã ã„ã¦ãŠã‚Šã¾ã™ã€‚ã©ã†ã‚‚ã‚ã‚ŠãŒã¨ã†ã”ã–ã„ã¾ã™ã€‚
 '
     }
 
@@ -267,9 +267,9 @@ if defined?($test) && $test
       t_add_user
 
       page = @site.create_new
-      page.store('* ‚ ')
+      page.store('* ã‚')
       res = session('/test/1.presen')
-      assert_text('‚ ', 'title')
+      assert_text('ã‚', 'title')
     end
 
     def test_get_theme

@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -161,9 +161,17 @@ class String
   end
 
   def to_utf8
-   #raise 'Undefined charset.' if self.charset.nil?
-    self.guess_charset! if self.charset.nil?
-    case self.charset
+    # Already UTF-8 text (for example a decoded mail header).  ASCII-only
+    # strings are left to the charset guesser because they may still be
+    # ISO-2022-JP or Shift_JIS data.
+    if self.encoding == Encoding::UTF_8 && !self.ascii_only? &&
+        self.valid_encoding? &&
+        (self.charset.nil? || self.charset == 'UTF-8')
+      return self
+    end
+    charset = self.charset
+    charset = self.guess_charset if charset.nil?
+    case charset
     when 'ASCII';	return self.dup.force_encoding(Encoding::US_ASCII)
     when 'UTF-8';	return self.dup.force_encoding(Encoding::UTF_8)
     when 'Shift_JIS';	return self.sjistou8
@@ -174,15 +182,15 @@ class String
   end
 
   # Some use case.
-  alias set_mail_charset	set_jis
-  alias set_page_charset	set_sjis	# This can be changed.
-  alias set_sourcecode_charset	set_sjis	# This can be changed.
+  alias set_mail_charset	set_utf8
+  alias set_page_charset	set_utf8	# This can be changed.
+  alias set_sourcecode_charset	set_utf8	# This can be changed.
   alias set_xml_charset		set_utf8
   alias set_url_charset		set_utf8
   alias set_filename_charset	set_utf8
 
-  alias to_mail_charset		to_jis
-  alias to_page_charset		to_sjis
+  alias to_mail_charset		to_utf8
+  alias to_page_charset		to_utf8
   alias to_xml_charset		to_utf8
   alias to_url_charset		to_utf8
   alias to_filename_charset	to_utf8
@@ -255,72 +263,76 @@ end
 if defined?($test) && $test
   class TestUtilCharset < Test::Unit::TestCase
     def test_kconv
+      sjis = 'ã‚'.u8tosjis
+      euc = 'ã‚'.u8toeuc
+      jis = 'ã‚'.u8tojis
+
       # test_sjistoeuc
-      assert_equal "\244\242", '‚ '.sjistoeuc
-      assert_equal 'EUC-JP', '‚ '.sjistoeuc.charset
+      assert_equal "\244\242", sjis.sjistoeuc
+      assert_equal 'EUC-JP', sjis.sjistoeuc.charset
 
       # test_euctosjis
-      assert_equal '‚ ', "\244\242".euctosjis
-      assert_equal 'Shift_JIS', "\244\242".euctosjis.charset
+      assert_equal "\202\240", euc.euctosjis
+      assert_equal 'Shift_JIS', euc.euctosjis.charset
 
       # test_sjistojis
-      assert_equal "\e$B$\"\e(B", '‚ '.sjistojis
-      assert_equal 'ISO-2022-JP', '‚ '.sjistojis.charset
+      assert_equal "\e$B$\"\e(B", sjis.sjistojis
+      assert_equal 'ISO-2022-JP', sjis.sjistojis.charset
 
       # test_jistosjis
-      assert_equal '‚ ', "\e$B$\"\e(B".jistosjis
-      assert_equal 'Shift_JIS', "\e$B$\"\e(B".jistosjis.charset
+      assert_equal "\202\240", jis.jistosjis
+      assert_equal 'Shift_JIS', jis.jistosjis.charset
 
       # test_euctojis
-      assert_equal "\e$B$\"\e(B", "\244\242".euctojis
-      assert_equal 'ISO-2022-JP', "\244\242".euctojis.charset
+      assert_equal "\e$B$\"\e(B", euc.euctojis
+      assert_equal 'ISO-2022-JP', euc.euctojis.charset
 
       # test_jistoeuc
-      assert_equal "\244\242", "\e$B$\"\e(B".jistoeuc
-      assert_equal 'EUC-JP', "\e$B$\"\e(B".jistoeuc.charset
+      assert_equal "\244\242", jis.jistoeuc
+      assert_equal 'EUC-JP', jis.jistoeuc.charset
 
       # test_some_characters
-      assert_equal "\e$B4A;z\e(B", 'Š¿Žš'.sjistojis
+      assert_equal "\e$B4A;z\e(B", 'æ¼¢å­—'.u8tosjis.sjistojis
     end
 
     def test_iconv
-      assert_equal 'Žš', 'Žš'.sjistou8.u8tosjis
-      assert_equal 'Žš', 'Žš'.sjistoeuc.euctou8.u8toeuc.euctosjis
-      assert_equal 'Žš', 'Žš'.sjistojis.jistou8.u8tojis.jistosjis
+      assert_equal 'å­—', 'å­—'.u8tosjis.sjistou8
+      assert_equal 'å­—', 'å­—'.u8toeuc.euctou8
+      assert_equal 'å­—', 'å­—'.u8tojis.jistou8
 
       # test_sjistou8
-      assert_equal "\343\201\202", '‚ '.sjistou8
-      assert_equal 'UTF-8', '‚ '.sjistou8.charset
+      assert_equal 'ã‚', 'ã‚'.u8tosjis.sjistou8
+      assert_equal 'UTF-8', 'ã‚'.u8tosjis.sjistou8.charset
 
-      assert_equal "\342\200\276", '~'.sjistou8
+      assert_equal "\342\200\276", '~'.u8tosjis.sjistou8
 
       # test_u8tosjis
-      assert_equal "\202\240", "\343\201\202".u8tosjis
-      assert_equal 'Shift_JIS', "\343\201\202".u8tosjis.charset
+      assert_equal "\202\240", 'ã‚'.u8tosjis
+      assert_equal 'Shift_JIS', 'ã‚'.u8tosjis.charset
 
       # test_sjistoeuc
-      assert_equal "\244\242", '‚ '.sjistoeuc
-      assert_equal 'EUC-JP', '‚ '.sjistoeuc.charset
+      assert_equal "\244\242", 'ã‚'.u8tosjis.sjistoeuc
+      assert_equal 'EUC-JP', 'ã‚'.u8tosjis.sjistoeuc.charset
 
       # test_euctou8
-      assert_equal "\343\201\202", "\244\242".euctou8
-      assert_equal 'UTF-8', "\244\242".euctou8.charset
+      assert_equal 'ã‚', 'ã‚'.u8toeuc.euctou8
+      assert_equal 'UTF-8', 'ã‚'.u8toeuc.euctou8.charset
 
       # test_u8toeuc
-      assert_equal "\244\242", "\343\201\202".u8toeuc
-      assert_equal 'EUC-JP', "\343\201\202".u8toeuc.charset
+      assert_equal "\244\242", 'ã‚'.u8toeuc
+      assert_equal 'EUC-JP', 'ã‚'.u8toeuc.charset
 
       # test_sjistojis
-      assert_equal "\e$B$\"\e(B", "‚ ".sjistojis
-      assert_equal 'ISO-2022-JP', "‚ ".sjistojis.charset
+      assert_equal "\e$B$\"\e(B", 'ã‚'.u8tosjis.sjistojis
+      assert_equal 'ISO-2022-JP', 'ã‚'.u8tosjis.sjistojis.charset
 
       # test_jistou8
-      assert_equal "\343\201\202", "\e$B$\"\e(B".jistou8
-      assert_equal 'UTF-8', "\e$B$\"\e(B".jistou8.charset
+      assert_equal 'ã‚', 'ã‚'.u8tojis.jistou8
+      assert_equal 'UTF-8', 'ã‚'.u8tojis.jistou8.charset
 
       # test_u8tojis
-      assert_equal "\e$B$\"\e(B", "\343\201\202".u8tojis
-      assert_equal 'ISO-2022-JP', "\343\201\202".u8tojis.charset
+      assert_equal "\e$B$\"\e(B", 'ã‚'.u8tojis
+      assert_equal 'ISO-2022-JP', 'ã‚'.u8tojis.charset
 
       # test_illegal_sequence
       # last \202 is illegal
@@ -329,8 +341,8 @@ if defined?($test) && $test
       assert_equal "?\202\240", "\202\343\201\202".u8tosjis
 
       # test_annoying_character
-      assert_equal "\343\200\234", '`'.sjistou8
-      assert_equal '`', "\343\200\234".u8tosjis
+      assert_equal "\343\200\234", 'ï½ž'.u8tosjis.sjistou8
+      assert_equal "\201\140", "\343\200\234".u8tosjis
     end
 
     def test_charset
@@ -341,7 +353,7 @@ if defined?($test) && $test
 
       # test_guess
       assert_equal 'UTF-8', "\343\201\202".guess_charset
-      assert_equal 'Shift_JIS', "\202\240".guess_charset	# ‚ 
+      assert_equal 'Shift_JIS', "\202\240".guess_charset	# ã‚
 #      assert_equal 'EUC-JP', "\244\242".guess_charset
       assert_equal 'ISO-2022-JP', "\e$B$\"\e(B".guess_charset
 
@@ -357,8 +369,8 @@ if defined?($test) && $test
       # $KCODE = 'u'
       assert_equal "~", "~".to_utf8
       assert_equal "\342\200\276", "~".set_sjis.to_utf8	# annoying...
-      #assert_equal "\343\200\234", "`".to_utf8
-      #assert_equal "\343\200\234", "`".set_sjis.to_utf8
+      #assert_equal "\343\200\234", "ï½ž".to_utf8
+      #assert_equal "\343\200\234", "ï½ž".set_sjis.to_utf8
     end
   end
 end

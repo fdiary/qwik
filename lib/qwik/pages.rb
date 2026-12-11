@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -311,12 +311,12 @@ if defined?($test) && $test
       pages = @site.get_pages
 
       #test_find_title
-      pages.create_new.store("* Ç†")
-      pages.create_new.store("* Ç¢")
-      pages.create_new.store("* Ç§")
+      pages.create_new.store("* „ÅÇ")
+      pages.create_new.store("* „ÅÑ")
+      pages.create_new.store("* „ÅÜ")
 
-      #page = pages.find_title("Ç¢")
-      page = pages.get_by_title("Ç¢")
+      #page = pages.find_title("„ÅÑ")
+      page = pages.get_by_title("„ÅÑ")
       ok_eq('2', page.key)
       ok_eq(['1', '2', '3'], pages.keys)
     end

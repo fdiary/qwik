@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -22,16 +22,16 @@ You can show an editable text field.
     }
 
     D_PluginTextarea_ja = {
-      :dt => '�e�L�X�g�G���A�v���O�C��',
-      :dd => '�ҏW�\�ȃe�L�X�g�G���A��\�����܂��B',
-      :dc => "* ��
+      :dt => 'テキストエリアプラグイン',
+      :dd => '編集可能なテキストエリアを表示します。',
+      :dc => "* 例
  {{textarea
- ����̓e�L�X�g�G���A�̃T���v���ł��B
+ これはテキストエリアのサンプルです。
  }}
 {{textarea
-����̓e�L�X�g�G���A�̃T���v���ł��B
+これはテキストエリアのサンプルです。
 }}
-�ҏW�\�ȃe�L�X�g�G���A�ł��B
+編集可能なテキストエリアです。
 "
     }
 

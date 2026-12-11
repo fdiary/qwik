@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -74,7 +74,7 @@ module Qwik
     end
 
     def self.parse_ref(uri)
-      text, uri = $1, $2 if /\A([^|]*)\|(.+)\z/s =~ uri
+      text, uri = $1, $2 if /\A([^|]*)\|(.+)\z/u =~ uri
       if text.nil? or text.empty?
         text = uri
       end
@@ -186,7 +186,7 @@ if defined?($test) && $test
 	 "[[&{alert('hello');};]]")
 
       # test_bug
-      ok([[:a, {:href=>"\226].html"}, "\226]"]], '[[�]]]')
+      ok([[:a, {:href=>"望.html"}, "望"]], '[[望]]')
     end
   end
 
@@ -225,12 +225,12 @@ if defined?($test) && $test
 	 "&{alert('hello');};")
 
       # test_sjis_bug
-      ok_eq("\203|\203X", '�|�X')
-      ok([:a, {:href=>"\203|\203X.html"}, "\203|\203X"], '�|�X')
+      ok_eq("ポス", 'ポス')
+      ok([:a, {:href=>"ポス.html"}, "ポス"], 'ポス')
 
       # test_bug
-      ok_eq("\226]", '�]')
-      ok([:a, {:href=>"\226].html"}, "\226]"], '�]')
+      ok_eq("望", '望')
+      ok([:a, {:href=>"望.html"}, "望"], '望')
 
       # abnormal cases
       ok([:a, {:href=>'|.html'}, '|'],      '|')

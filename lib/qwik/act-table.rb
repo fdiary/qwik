@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -24,17 +24,17 @@ You should try this plugin on your own page.
     }
 
     D_PluginTable_ja = {
-      :dt => '�e�[�u���ҏW�v���O�C��',
-      :dd => '�y�[�W���Ńe�[�u����ҏW�ł��܂��B',
-      :dc => "* ��
+      :dt => 'テーブル編集プラグイン',
+      :dd => 'ページ中でテーブルを編集できます。',
+      :dc => "* 例
  {{table}}
 {{table}}
-������5x5�̃e�[�u���������܂��B
-���ꂼ��̍��ڂ͓��̓t�B�[���h�ɂȂ��Ă���A�����������܂��B
-�Ō�Ɂu�X�V�v�������ƁA�����̓��͂����f����܂��B
+ここに5x5のテーブルが見えます。
+それぞれの項目は入力フィールドになっており、書き換えられます。
+最後に「更新」を押すと、それらの入力が反映されます。
 
-���̉�ʂ͐����p�̉�ʂȂ̂ŁA�ҏW�ł��܂���B
-�����̃y�[�W�Ŏ����Ă݂Ă��������B
+この画面は説明用の画面なので、編集できません。
+自分のページで試してみてください。
 "
     }
 

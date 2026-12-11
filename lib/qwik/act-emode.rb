@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -120,7 +120,7 @@ if defined?($test) && $test
 		   {:class=>'day'},
 		   [:h2,
 		     [:a, {:href=>"2.html#t2", :name=>'t2', :class=>'label'},
-		       "¡"],
+		       "â– "],
 		     't2'],
 		   [:div, {:class=>'body'},
 		     [:div, {:class=>'section'}, []]]]]]]],
@@ -144,7 +144,7 @@ if defined?($test) && $test
       res = session('/test/t1.html')
       ok_in([[:a, {:href=>"t2.html#Xb_M6_lBLMaGGH88jpd-rQ",
 		  :name=>'Xb_M6_lBLMaGGH88jpd-rQ',
-		  :class=>'label'}, "¡"], "t2!"],
+		  :class=>'label'}, "â– "], "t2!"],
 	    "//div[@class='day']/h2")
     end
   end

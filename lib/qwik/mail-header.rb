@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -123,7 +123,7 @@ module QuickML
     end
 
     def self.remove_comment_in_field (field)
-      field = field.tosjis
+      field = field.to_utf8
       true while field.sub!(/\([^()]*?\)/, '')
       return field
     end
@@ -139,9 +139,9 @@ module QuickML
     end
 
     def self.encode_field (field)
-      field.gsub(Regexp.new("[\x81\x40-\xef\xf7]\\S*\\s*", nil, 's')) {|x|
-	x.scan(Regexp.new('.{1,10}', nil, 's')).map {|y|
-	  '=?ISO-2022-JP?B?' + y.tojis.to_a.pack('m').chomp + '?='
+      field.to_utf8.gsub(/[^\x00-\x7f]+/) {|x|
+	x.scan(/.{1,10}/m).map {|y|
+	  '=?UTF-8?B?' + [y].pack('m').chomp + '?='
 	}.join("\n ")
       }
     end
@@ -149,7 +149,7 @@ module QuickML
     def self.decode_subject(s)
       s = join_lines(s) if multiline?(s)
       s = SubjectDecoder.decode(s)
-      s.tosjis
+      s.to_utf8
     end
 
     def self.multiline?(s)
@@ -192,7 +192,7 @@ module QuickML
   end
 
   class SubjectDecoder
-    ENCODED_WORDS = /=\?(iso-2022-jp|euc-jp|shift_jis|cp932)\?([QB])\?([^?]+)\?=/i
+    ENCODED_WORDS = /=\?(iso-2022-jp|euc-jp|shift_jis|cp932|utf-8)\?([QB])\?([^?]+)\?=/i
     def self.decode(str)
       str.gsub(ENCODED_WORDS) {|s|
 	charset = $1.downcase
@@ -231,13 +231,13 @@ module QuickML
     def convert_charset!
       case @charset
       when "iso-2022-jp"
-	@contents = @contents.jistosjis
+	@contents = @contents.jistou8
       when "euc-jp"
-	@contents = @contents.euctosjis
+	@contents = @contents.euctou8
       when "shift_jis", "cp932"
-	:do_nothing
+	@contents = @contents.sjistou8
       when "utf-8"
-	@contents = @contents.u8tosjis
+	@contents = @contents.dup.force_encoding(Encoding::UTF_8)
       end
     end
 
@@ -260,49 +260,49 @@ if defined?($test) && $test
 
     def test_cp932_quotedprintable
       input = "=?CP932?B?gqAg?="
-      expected = "\202\240 "
+      expected = "„ÅÇ "
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
 
     def test_iso2022jp_base64
       input = '=?iso-2022-jp?B?GyRCJCIbKEI=?= '
-      expected = "\202\240 "
+      expected = "„ÅÇ "
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
 
     def test_1
       input = "[smd:30] =?ISO-2022-JP?B?GyRCRnxLXDhsJTUlViU4JSclLyVIGyhC?="
-      expected = "[smd:30] ì˙ñ{åÍÉTÉuÉWÉFÉNÉg"
+      expected = "[smd:30] Êó•Êú¨Ë™û„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà"
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
 
     def test_2
       input = "=?ISO-2022-JP?B?UmU6IFtzbWQ6MzA=?==?ISO-2022-JP?B?XSAbJEJGfEtcOGwlNSVWJTglJyUvJUgbKEI=?="
-      expected = "Re: [smd:30] ì˙ñ{åÍÉTÉuÉWÉFÉNÉg"
+      expected = "Re: [smd:30] Êó•Êú¨Ë™û„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà"
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
 
     def test_3
       input = "[smd:31] Re: =?ISO-2022-JP?B?GyRCRnxLXDhsJTUlViU4JSclLyVIGyhC?="
-      expected = "[smd:31] Re: ì˙ñ{åÍÉTÉuÉWÉFÉNÉg"
+      expected = "[smd:31] Re: Êó•Êú¨Ë™û„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà"
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
 
     def test_4
       input = "[smd:32] =?CP932?Q?Re: __=93=FA=96{=8C=EA=83T=83u=83W=83F=83N=83g?="
-      expected = "[smd:32] Re:   ì˙ñ{åÍÉTÉuÉWÉFÉNÉg"
+      expected = "[smd:32] Re:   Êó•Êú¨Ë™û„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà"
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
 
     def test_5
       input = "=?ISO-2022-JP?B?UmU6IFtzbWQ6MzBdIBskQkZ8S1w4bCU1JVYlOBsoQg==?==?ISO-2022-JP?B?GyRCJSclLyVIGyhC?="
-      expected = "Re: [smd:30] ì˙ñ{åÍÉTÉuÉWÉFÉNÉg"
+      expected = "Re: [smd:30] Êó•Êú¨Ë™û„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà"
       actual = QuickML::SubjectDecoder.decode(input)
       ok_eq(expected, actual)
     end
@@ -386,7 +386,7 @@ if defined?($test) && $test
       ok_eq('t t t', c.get_unified_subject('t t t', 'test'))
       ok_eq('t t t', c.get_unified_subject('t  t  t', 'test'))
       ok_eq('Test Mail', c.get_unified_subject('Re: [test:1] Test Mail', 'test'))
-      ok_eq('ÉeÉXÉg', c.get_unified_subject('Re: [test:1] ÉeÉXÉg ', 'test'))
+      ok_eq('„ÉÜ„Çπ„Éà', c.get_unified_subject('Re: [test:1] „ÉÜ„Çπ„Éà ', 'test'))
 
       # test_remove_comment_in_field
       ok_eq('', c.remove_comment_in_field(''))
@@ -409,27 +409,29 @@ if defined?($test) && $test
 	    c.get_content_type("multipart/alternative; boundary='b'"))
 
       # test_encode_field
-      ok_eq("\201@", 'Å@')
-      ok_eq("\352\242", 'Í¢')
+      ok_eq("„ÄÄ", '„ÄÄ')
+      ok_eq("Áë§", 'Áë§')
       ok_eq('t', c.encode_field('t'))
-      ok_eq('=?ISO-2022-JP?B?GyRCJCIbKEI=?=', c.encode_field('Ç†'))
-      ok_eq('=?ISO-2022-JP?B?GyRCJCIkJBsoQg==?=', c.encode_field('Ç†Ç¢'))
-      ok_eq('=?ISO-2022-JP?B?GyRCJCIkJCQmJCgkKiQrJC0kLyQxJDMbKEI=?=
- =?ISO-2022-JP?B?GyRCJDUkNyQ5JDskPRsoQg==?=',
-	 c.encode_field('Ç†Ç¢Ç§Ç¶Ç®Ç©Ç´Ç≠ÇØÇ±Ç≥ÇµÇ∑ÇπÇª'))
-      ok_eq('[test:1] Re: =?ISO-2022-JP?B?GyRCJUYlOSVIGyhCICA=?=',
-	 c.encode_field('[test:1] Re: ÉeÉXÉg  '))
-      ok_eq('[test:1] Re: =?ISO-2022-JP?B?GyRCJUYlOSVIGyhCIA==?=',
-	 c.encode_field('[test:1] Re: ÉeÉXÉg '))
-      ok_eq('[test:1] Re: =?ISO-2022-JP?B?GyRCJCIbKEI=?=',
-	 c.encode_field('[test:1] Re: Ç†'))
+      ok_eq('=?UTF-8?B?44GC?=', c.encode_field('„ÅÇ'))
+      ok_eq('=?UTF-8?B?44GC44GE?=', c.encode_field('„ÅÇ„ÅÑ'))
+      ok_eq('=?UTF-8?B?44GC44GE44GG44GI44GK44GL44GN44GP44GR44GT?=
+ =?UTF-8?B?44GV44GX44GZ44Gb44Gd44Gf44Gh44Gk44Gm44Go?=
+ =?UTF-8?B?44Gq44Gr44Gs44Gt44Gu44Gv44Gy44G144G444G7?=
+ =?UTF-8?B?44G+44G/44KA44KB44KC44KE44KG44KI?=',
+	 c.encode_field('„ÅÇ„ÅÑ„ÅÜ„Åà„Åä„Åã„Åç„Åè„Åë„Åì„Åï„Åó„Åô„Åõ„Åù„Åü„Å°„Å§„Å¶„Å®„Å™„Å´„Å¨„Å≠„ÅÆ„ÅØ„Å≤„Åµ„Å∏„Åª„Åæ„Åø„ÇÄ„ÇÅ„ÇÇ„ÇÑ„ÇÜ„Çà'))
+      ok_eq('[test:1] Re: =?UTF-8?B?44OG44K544OI?=  ',
+	 c.encode_field('[test:1] Re: „ÉÜ„Çπ„Éà  '))
+      ok_eq('[test:1] Re: =?UTF-8?B?44OG44K544OI?= ',
+	 c.encode_field('[test:1] Re: „ÉÜ„Çπ„Éà '))
+      ok_eq('[test:1] Re: =?UTF-8?B?44GC?=',
+	 c.encode_field('[test:1] Re: „ÅÇ'))
 
       # test_decode_subject
       ok_eq('t', c.decode_subject('t'))
       ok_eq('st', c.decode_subject("s\nt"))
       ok_eq('s t', c.decode_subject("s\n t"))
-      ok_eq("\202\240 ", c.decode_subject('=?iso-2022-jp?B?GyRCJCIbKEI=?= '))
-      ok_eq( '[test:33] Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡Ç∆ÇƒÇ‡í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢í∑Ç¢ì˙ñ{åÍÉTÉuÉWÉFÉNÉgÇÃÉeÉXÉg',
+      ok_eq("„ÅÇ ", c.decode_subject('=?iso-2022-jp?B?GyRCJCIbKEI=?= '))
+      ok_eq( '[test:33] „Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇ„Å®„Å¶„ÇÇÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÈï∑„ÅÑÊó•Êú¨Ë™û„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà„ÅÆ„ÉÜ„Çπ„Éà',
 	     c.decode_subject('[test:33] =?ISO-2022-JP?B?GyRCJEgkRiRiJEgkRiRiJEgkRiRiJEgbKEI=?=
  =?ISO-2022-JP?B?GyRCJEYkYiRIJEYkYiRIJEYkYkQ5JCQbKEI=?=
  =?ISO-2022-JP?B?GyRCRDkkJEQ5JCREOSQkRDkkJEQ5JCQbKEI=?=
@@ -440,7 +442,7 @@ if defined?($test) && $test
  =?ISO-2022-JP?B?GyRCRDkkJEZ8S1w4bCU1JVYlOCUnJS8bKEI=?=
  =?ISO-2022-JP?B?GyRCJUgkTiVGJTklSBsoQg==?=
 '))
-      ok_eq('[test:34] very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long Ç»ÉTÉuÉWÉFÉNÉgÇÃÉeÉXÉg',
+      ok_eq('[test:34] very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long „Å™„Çµ„Éñ„Ç∏„Çß„ÇØ„Éà„ÅÆ„ÉÜ„Çπ„Éà',
 	    c.decode_subject('[test:34] very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long =?ISO-2022-JP?B?GyRCJEolNSVWJTglJyUvJUgkTiVGJTkbKEI=?=
  =?ISO-2022-JP?B?GyRCJUgbKEI=?=
 '))
@@ -448,17 +450,17 @@ if defined?($test) && $test
       # test_clean_subject
       ok_eq('t', c.clean_subject('t', 'test'))
       ok_eq(' Re: Test ', c.clean_subject('[test:1] Re: Test ', 'test'))
-      ok_eq('Re: ÉeÉXÉg ', c.clean_subject('Re: [test:1] ÉeÉXÉg ', 'test'))
-      ok_eq('[hoge:2] ÇƒÇ∑Ç∆ ', c.clean_subject('[hoge:2] ÇƒÇ∑Ç∆ ', 'test'))
-      ok_eq('[ttt:3] ÇƒÇ∑Ç∆ ', c.clean_subject('[ttt:3] ÇƒÇ∑Ç∆ ', 'test'))
+      ok_eq('Re: „ÉÜ„Çπ„Éà ', c.clean_subject('Re: [test:1] „ÉÜ„Çπ„Éà ', 'test'))
+      ok_eq('[hoge:2] „Å¶„Åô„Å® ', c.clean_subject('[hoge:2] „Å¶„Åô„Å® ', 'test'))
+      ok_eq('[ttt:3] „Å¶„Åô„Å® ', c.clean_subject('[ttt:3] „Å¶„Åô„Å® ', 'test'))
 
       # test_rewrite_subject
       ok_eq('[n:2] t', c.rewrite_subject('t', 'n', '2'))
       ok_eq('[test:2] [t:3] test', c.rewrite_subject('[t:3] test', 'test', '2'))
       ok_eq('[test:2] Re: Test Mail',
 	    c.rewrite_subject('Re: [test:1] Test Mail', 'test', 2))
-      ok_eq('[test:2] Re: =?ISO-2022-JP?B?GyRCJUYlOSVIGyhCIA==?=',
-	    c.rewrite_subject('Re: [test:1] ÉeÉXÉg ', 'test', 2))
+      ok_eq('[test:2] Re: =?UTF-8?B?44OG44K544OI?= ',
+	    c.rewrite_subject('Re: [test:1] „ÉÜ„Çπ„Éà ', 'test', 2))
 
       # test_address_of_domain?
       ok_eq(true,  c.address_of_domain?('user@example.net', 'example.net'))

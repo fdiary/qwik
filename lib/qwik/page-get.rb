@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -54,7 +54,7 @@ module Qwik
     end
 
     def self.parse_title_line(line)
-      return nil unless /\A\*/s =~ line		# must begin with '*'.
+      return nil unless /\A\*/u =~ line		# must begin with '*'.
       title = $'	# the rest of the line.
       return nil if title[0] == ?*	# must be h2 level.
       return parse_title(title)
@@ -68,7 +68,7 @@ module Qwik
       return nil if title.empty?	# The title should not be empty.
 
       # If the title has a tag,
-      if /\A\[(.+?)\]/s =~ title
+      if /\A\[(.+?)\]/u =~ title
 	tag = $1
 	return [title, tags] if $'.empty?
 
@@ -219,10 +219,10 @@ if defined?($test) && $test
       ok_title('- t', '*- t')	# uum...
       ok_title('t', "* t\nb")
       ok_title('t', "# c\n* t\nb")
-      ok_title('éö', '*éö')
-      ok_title('Ç†', '*Ç†')
-      ok_title('ÉR', '* ÉR')
-      ok_title('ÉR', "* ÉR\n{{mail(user@e.com)\nÇ†\n\n}}\n")
+      ok_title('Â≠ó', '*Â≠ó')
+      ok_title('„ÅÇ', '*„ÅÇ')
+      ok_title('„Ç≥', '* „Ç≥')
+      ok_title('„Ç≥', "* „Ç≥\n{{mail(user@e.com)\n„ÅÇ\n\n}}\n")
 
       # The title line can contain tag data.
       ok_get_title(['t', ['tag']],	'* [tag] t')

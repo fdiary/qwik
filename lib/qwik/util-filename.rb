@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -17,7 +17,7 @@ module Qwik
 	'~'
       }
       str = str.gsub(/([^ 0-9A-Za-z_.\/-]+)/) {
-	'=' + $1.unpack('H2' * $1.size).join('=').upcase
+	'=' + $1.unpack('H2' * $1.bytesize).join('=').upcase
       }
       return str
     end
@@ -76,9 +76,9 @@ if defined?($test) && $test
       # test_encode
       ok_eq('t', c.encode('t'))
       ok_eq(' ', c.encode(' '))
-      ok_eq('=E3=81=82', c.encode("��"))
-      ok_eq('=E3=81=82', c.encode("\202\240"))
-      ok_eq('=E3=81=82.txt', c.encode("\202\240.txt"))
+      ok_eq('=E3=81=82', c.encode("あ"))
+      ok_eq('=E3=81=82', c.encode("あ"))
+      ok_eq('=E3=81=82.txt', c.encode("あ.txt"))
 
       # test_bug
       ok_eq('=7E', c.encode('~'))
@@ -93,14 +93,14 @@ if defined?($test) && $test
       # test_contain_multibyte?
       ok_eq(false, c.contain_multibyte?('t'))
       ok_eq(false, c.contain_multibyte?('t t'))
-      ok_eq(true,  c.contain_multibyte?("\202\240"))
+      ok_eq(true,  c.contain_multibyte?("あ"))
 
       # test_allowable_characters?
       ok_eq(true,  c.allowable_characters?('t'))
       ok_eq(true,  c.allowable_characters?('t t'))
       ok_eq(true,  c.allowable_characters?('t.-_t'))
       ok_eq(true,  c.allowable_characters?('t..t'))
-      ok_eq(false, c.allowable_characters?("\202\240"))
+      ok_eq(false, c.allowable_characters?("あ"))
       ok_eq(false,  c.allowable_characters?('t/t'))
 
       # test_allowable_characters_for_path?

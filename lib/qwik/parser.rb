@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -293,8 +293,8 @@ EOT
       ok([[:hr]], "====")
 
       # test_bug
-      ok_eq("\226]", '–]')
-      ok([[:p, [:a, {:href=>"\226].html"}, "\226]"]]], '[[–]]]')
+      ok_eq("æœ›", 'æœ›')
+      ok([[:p, [:a, {:href=>"æœ›.html"}, "æœ›"]]], '[[æœ›]]')
     end
 
     def test_from_resolve
@@ -330,10 +330,10 @@ EOT
       ok([[:h2, "<"]], "*<")
 
       # test_sjis
-      ok([[:h2, "\202\240"]], "* ‚ ")
-      ok([[:h3, "\202\240"]], "** ‚ ")
-      ok([[:h3, "\212\277\216\232"]], "** Š¿Žš")
-      ok([[:h3, "\221\322"]], "** ‘Ò")
+      ok([[:h2, "ã‚"]], "* ã‚")
+      ok([[:h3, "ã‚"]], "** ã‚")
+      ok([[:h3, "æ¼¢å­—"]], "** æ¼¢å­—")
+      ok([[:h3, "å¾…"]], "** å¾…")
 
       # test ?
       ok([[:h2, [:a, {:href=>'t.html'}, 't']]], "*[[t]]")

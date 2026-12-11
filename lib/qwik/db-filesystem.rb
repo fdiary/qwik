@@ -63,10 +63,32 @@ module Qwik
 
     def get(k)
       if  path(k).exist?
-	return path(k).read
+	return convert_charset(path(k).read)
       end
-      return spath(k).read if spath(k).exist?
+      return convert_charset(spath(k).read) if spath(k).exist?
       return ''		# Not nil.
+    end
+
+    # Page data written by older versions of qwikWeb is Shift_JIS.
+    # Convert it to UTF-8 when reading.  A '.legacy_charset' marker in
+    # the data directory forces the conversion even if the bytes happen
+    # to be valid UTF-8; the migration script removes it.
+    def convert_charset(str)
+      return str if str.nil?
+      legacy = (@path + '.legacy_charset').exist? ||
+	(@spath + '.legacy_charset').exist?
+      utf8 = str.dup.force_encoding(Encoding::UTF_8)
+      if legacy || !utf8.valid_encoding?
+	src = str.dup.force_encoding(Encoding::Windows_31J)
+	begin
+	  return src.encode(Encoding::UTF_8)
+	rescue Encoding::InvalidByteSequenceError,
+	       Encoding::UndefinedConversionError
+	  return src.encode(Encoding::UTF_8, :invalid => :replace,
+			    :undef => :replace, :replace => '?')
+	end
+      end
+      return str
     end
 
     def size(k)

@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -45,7 +45,7 @@ module Qwik
 
 	when ?[		# [[t]]
 
-	  if /\A\[\[(.+?)\]\]/s =~ str	# [[title|url]] format
+	  if /\A\[\[(.+?)\]\]/u =~ str	# [[title|url]] format
 	    line_ar << [:ref, $1]
 	    str = $'
 
@@ -71,12 +71,12 @@ module Qwik
 	  end
 
 	else
-	  if /\A#{URL}/s =~ str
+	  if /\A#{URL}/u =~ str
 	    href = $&
 	    line_ar << [:url, href]
 	    str  = $'
 
-	  elsif /\A[^#{SPECIAL}]+/s =~ str
+	  elsif /\A[^#{SPECIAL}]+/u =~ str
 	    m = $&
 	    after = $'
 
@@ -90,7 +90,7 @@ module Qwik
 	    end
 
 	  else
-	    if /\A(.+?)([^#{SPECIAL}])/s =~ str
+	    if /\A(.+?)([^#{SPECIAL}])/u =~ str
 	      line_ar << $1
 	      str = $2 + $'
 	    else
@@ -125,10 +125,10 @@ module Qwik
 	elsif s.scan(/==/)
 	  line_ar << :'=='
 
-	elsif s.scan(/\[\[(.+?)\]\]/s)	# [[title|url]] format
+	elsif s.scan(/\[\[(.+?)\]\]/u)	# [[title|url]] format
 	  line_ar << [:ref, s[1]]
 
-	elsif s.scan(/\[([^\[\]\s]+?) ([^\[\]\s]+?)\]/s) # [url title] format
+	elsif s.scan(/\[([^\[\]\s]+?) ([^\[\]\s]+?)\]/u) # [url title] format
 	  line_ar << [:ref, s[2]+'|'+s[1]]
 
 	elsif s.scan(/\{\{([^\(\)]+?)(?:\((.*?)\))?\s*\}\}/)	# {{t(a)}}
@@ -136,11 +136,11 @@ module Qwik
 	  ar << s[2] if s[2]
 	  line_ar << ar
 
-	elsif s.scan(/#{URL}/s)
+	elsif s.scan(/#{URL}/u)
 	  href = s.matched 
 	  line_ar << [:url, href]
 
-	elsif s.scan(/[^#{SPECIAL}]+/s)
+	elsif s.scan(/[^#{SPECIAL}]+/u)
 	  m = s.matched
 
 	  if /([^a-zA-Z\d]+)(#{URL})/ =~ m
@@ -150,21 +150,21 @@ module Qwik
 
 	    skip_str = ss
 	    s.unscan
-	    s.pos = s.pos + skip_str.length
+	    s.pos = s.pos + skip_str.bytesize
 
 	  else
 	    line_ar << m
 	  end
 
-	elsif s.scan(/(.+?)([^#{SPECIAL}])/s)
+	elsif s.scan(/(.+?)([^#{SPECIAL}])/u)
 	  ss = s[1]
 	  line_ar << ss
 	  s.unscan
-	  s.pos = s.pos + ss.length
+	  s.pos = s.pos + ss.bytesize
 
 	else
 	  ss = s.string
-	  line_ar << ss[s.pos..ss.length]
+	  line_ar << ss.byteslice(s.pos, ss.bytesize - s.pos)
 	  s.terminate
 
 	end
@@ -242,17 +242,17 @@ if defined?($test) && $test
       ok([[:ref, '.attach/t.txt']], '[[.attach/t.txt]]')
       ok([[:ref, '.attach/s t.txt']], '[[.attach/s t.txt]]')
 
-      ok([[:ref, "\203|\203X\203^\201["]], '[[ƒ|ƒXƒ^[]]')
-      ok(["\202\240", [:ref, "\203|\203X\203^\201["], "\202\240"],
-	     '‚ [[ƒ|ƒXƒ^[]]‚ ')
+      ok([[:ref, "ãƒã‚¹ã‚¿ãƒ¼"]], '[[ãƒã‚¹ã‚¿ãƒ¼]]')
+      ok(["ã‚", [:ref, "ãƒã‚¹ã‚¿ãƒ¼"], "ã‚"],
+	     'ã‚[[ãƒã‚¹ã‚¿ãƒ¼]]ã‚')
 
       # test_bug
       ok([:"'''", 't', :"''"], "'''t''")
 
       # test_sjis_bug
-      ok_eq("\226]", '–]')
-      ok(["\226]"], '–]')
-      ok([[:ref, "\226]"]], '[[–]]]')
+      ok_eq("æœ›", 'æœ›')
+      ok(["æœ›"], 'æœ›')
+      ok([[:ref, "æœ›"]], '[[æœ›]]')
     end
 
   end

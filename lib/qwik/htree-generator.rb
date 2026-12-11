@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -112,7 +112,7 @@ if defined?($test) && $test
 
       html = g.html {[
 	  g.head {[
-	      g.title {"タイトル"},
+	      g.title {"繧ｿ繧､繝医Ν"},
 	    ]},
 	  g.body {[
 	      g.pre {[g.b {'world'},  'hello']},
@@ -121,7 +121,7 @@ if defined?($test) && $test
 	      g.p {['This is ', g.a(:href=>'hoge'){'anchor'}, ' text.']},
 	    ]}
 	]}
-      ok("<html><head><title>タイトル</title></head><body><pre><b>world</b>hello</pre><pre>This is <b>bold</b> text.</pre><pre>This is <i>italic</i> text.</pre><p>This is <a href=\"hoge\">anchor</a> text.</p></body></html>", html)
+      ok("<html><head><title>繧ｿ繧､繝医Ν</title></head><body><pre><b>world</b>hello</pre><pre>This is <b>bold</b> text.</pre><pre>This is <i>italic</i> text.</pre><p>This is <a href=\"hoge\">anchor</a> text.</p></body></html>", html)
 
       # test_with_underbar
       ok("<ab/>", g.ab)

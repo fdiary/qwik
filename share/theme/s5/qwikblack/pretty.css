@@ -25,14 +25,14 @@ body {
   background: #003 100% 100% no-repeat;
   color: #fff;
   font-size: 28px;
-  font-family: "���˃S�V�b�N Std M","A-OTF �S�V�b�NMB101 Pro B","IPA P�S�V�b�N",Helvetica,Arial,sans-serif;
+  font-family: "小塚ゴシック Std M","A-OTF ゴシックMB101 Pro B","IPA Pゴシック",Helvetica,Arial,sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-size: 1em;
   margin: 0;
   font-weight: normal;
-  font-family: "���˃S�V�b�N Std B","A-OTF �S�V�b�NMB101 Pro B","IPA P�S�V�b�N",Helvetica,Arial,sans-serif;
+  font-family: "小塚ゴシック Std B","A-OTF ゴシックMB101 Pro B","IPA Pゴシック",Helvetica,Arial,sans-serif;
   color: #fff;
 }
 
@@ -79,7 +79,7 @@ pre {
   margin: 0.3em 1em 0.3em 0;
   padding: 0.1em 0.2em 0 0.2em;
   border: 2px solid #bbd;
-  font-family: "���˃S�V�b�N Std L","Courier New",sans-serif;
+  font-family: "小塚ゴシック Std L","Courier New",sans-serif;
 }
 blockquote {
   margin: 0.3em 1em 0.3em 0;
@@ -103,7 +103,7 @@ hr {
 
 em, strong {
   font-style: normal;
-  font-family: "���˃S�V�b�N Std H",Helvetica,Arial,sans-serif;
+  font-family: "小塚ゴシック Std H",Helvetica,Arial,sans-serif;
 }
 em {
   color: #ccc;
@@ -199,14 +199,14 @@ sup {
 #header {
   border-bottom: 1px solid #333;
   padding-bottom: 2em;
-  font-family: "���˃S�V�b�N Std L","A-OTF �S�V�b�NMB101 Pro B","IPA P�S�V�b�N",Helvetica,Arial,sans-serif;
+  font-family: "小塚ゴシック Std L","A-OTF ゴシックMB101 Pro B","IPA Pゴシック",Helvetica,Arial,sans-serif;
 }
 
 /* ========== footer */
 #footer {
   color: #bbb;
   border-top: 1px solid #333;
-  font-family: "���˃S�V�b�N Std L","A-OTF �S�V�b�NMB101 Pro B","IPA P�S�V�b�N",Helvetica,Arial,sans-serif;
+  font-family: "小塚ゴシック Std L","A-OTF ゴシックMB101 Pro B","IPA Pゴシック",Helvetica,Arial,sans-serif;
 }
 #footer h1,
 #footer h2 {

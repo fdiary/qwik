@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -126,10 +126,10 @@ From: "Test User" <user@e.com>
 To: "Test Mailing List" <test@example.com>
 Subject: Re: [test:1] Test Mail
 
-Ç†
+„ÅÇ
 '
       mail = QuickML::Mail.create { str }
-      ok_eq("\202\240\n", mail.body)
+      ok_eq("„ÅÇ\n", mail.body)
     end
 
     def test_generate
@@ -138,10 +138,10 @@ From: "Test User" <user@e.com>
 To: "Test Mailing List" <test@example.com>
 Subject: Re: [test:1] Test Mail
 
-Ç†
+„ÅÇ
 '
       mail = QuickML::Mail.generate { str }
-      ok_eq("\e$B$\"\e(B\n", mail.body)
+      ok_eq("„ÅÇ\n", mail.body)
     end
 
   end

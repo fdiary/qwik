@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -49,7 +49,7 @@ foobar
 	     "=?iso-2022-jp?B?GyRCJEYkOSRIGyhC?=") {
 'Content-Type: text/plain; charset=ISO-2022-JP
 
-ì˙ñ{åÍÇ≈Ç∑ÇÊ
+Êó•Êú¨Ë™û„Åß„Åô„Çà
 ' }
     ok_log ["[test]: QwikPost: 1", "[test:3]: Send:"]
 
@@ -65,7 +65,7 @@ Content-Type: Multipart/Mixed;
 Content-Type: Text/Plain; charset=iso-2022-jp
 Content-Transfer-Encoding: 7bit
 
-ÇƒÇ∑Ç∆
+„Å¶„Åô„Å®
 ----Next_Part(Wed_Oct_16_19:21:12_2002_747)--
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit

@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -107,14 +107,14 @@ if defined?($test) && $test
 
     def nutest_member_plugin_unit
       ok_wi([:form, {:action=>'1.html'},
-	      [:p, 'V‹Kƒƒ“ƒo[‚ğ’Ç‰Á‚µ‚Ü‚·B'],
+	      [:p, 'æ–°è¦ãƒ¡ãƒ³ãƒãƒ¼ã‚’è¿½åŠ ã—ã¾ã™ã€‚'],
 	      [:dl,
-		[:dt, '‚ ‚È‚½‚Ìƒ[ƒ‹'],
+		[:dt, 'ã‚ãªãŸã®ãƒ¡ãƒ¼ãƒ«'],
 		[:dd, [:em, 'user@e.com']],
-		[:dt, '’Ç‰Áƒ[ƒ‹'],
+		[:dt, 'è¿½åŠ ãƒ¡ãƒ¼ãƒ«'],
 		[:dd, [:input, {:name=>'tomail'}]],
-		[:dd, '’Ç‰Á‚µ‚½‚¢l‚Ìƒ[ƒ‹ƒAƒhƒŒƒX‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B'],
-		[:dd, [:input, {:value=>'’Ç‰Á', :type=>'submit'}]]]],
+		[:dd, 'è¿½åŠ ã—ãŸã„äººã®ãƒ¡ãƒ¼ãƒ«ã‚¢ãƒ‰ãƒ¬ã‚¹ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚'],
+		[:dd, [:input, {:value=>'è¿½åŠ ', :type=>'submit'}]]]],
 	    '{{member_add}}')
     end
 

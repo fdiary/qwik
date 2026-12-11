@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -113,8 +113,8 @@ module Qwik
     private
 
     def self.inline(tokens, line, br_mode)
-      if /~\z/s =~ line
-	line = line.sub(/~\z/s, '{{br}}')	# //s means shift_jis
+      if /~\z/u =~ line
+	line = line.sub(/~\z/u, '{{br}}')	# //s means shift_jis
       elsif br_mode
 	line = "#{line}{{br}}"
       end
@@ -220,9 +220,9 @@ if defined?($test) && $test
       ok([[:html, "<p>\nt\n</p>\n"]], "<html>\n<p>\nt\n</p>\n</html>")
 
       # test_sjis_bug
-      ok([[:table, '•|', '•|']], ',•|,•|')
+      ok([[:table, 'æ€–', 'æ€–']], ',æ€–,æ€–')
       ok([[:table, 's', 't']], '|s|t')
-      ok([[:table, '•|', '•|']], '|•||•|')
+      ok([[:table, 'æ€–', 'æ€–']], '|æ€–|æ€–')
 
       # test_multiline
       ok([[:text, 's'], [:text, 't']], "s\nt")

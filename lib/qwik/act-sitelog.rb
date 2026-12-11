@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -17,11 +17,11 @@ Follow this link. [[.sitelog]]
     }
 
     D_SiteLog_ja = {
-      :dt => '�ҏW����',
-      :dd => '���܂܂ł̕ҏW���������邱�Ƃ��ł��܂��B',
-      :dc => "* �g����
+      :dt => '編集履歴',
+      :dd => 'いままでの編集履歴を見ることができます。',
+      :dc => "* 使い方
  [[.sitelog]]
-[[.sitelog]]��H���Ă��������B
+[[.sitelog]]を辿ってください。
 "
     }
 

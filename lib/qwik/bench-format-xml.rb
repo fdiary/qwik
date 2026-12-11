@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -21,8 +21,8 @@ class BenchFormatXml
 	    [:div, {:id=>'adminmenu', :class=>'adminmenu'},
 	      [[:span, {:class=>'loginstatus'}, 'user | ', [:em, 'user@e.com'], ' (', [:a, {:href=>'.logout'}, 'logout'], ')'],
 		[:ul,
-		  [:li, [:a, {:href=>'.new'}, '�V�K�쐬']],
-		  [:li, [:a, {:href=>'TestPage.edit'}, '�ҏW']]]]],
+		  [:li, [:a, {:href=>'.new'}, '新規作成']],
+		  [:li, [:a, {:href=>'TestPage.edit'}, '編集']]]]],
 	    [:h1, {:id=>'view_title'}, 'TestPage'],
 	    [:div, {:id=>'body'},
 	      [[:div, {:class=>'day'},

@@ -1,4 +1,4 @@
-# -*- coding: cp932 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -20,7 +20,7 @@ class BenchSession < Test::Unit::TestCase
     repeat.times {
       res = session('/test/TextFormat.html')
       body = res.body.format_xml
-     #ok_title("‘Ž®ˆê——Ú×”Å")
+     #ok_title("æ›¸å¼ä¸€è¦§è©³ç´°ç‰ˆ")
     }
   end
 end
