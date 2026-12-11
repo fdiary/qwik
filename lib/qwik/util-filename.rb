@@ -1,3 +1,4 @@
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -12,17 +13,17 @@ module Qwik
   class Filename
     def self.encode(str)
       str = str.to_filename_charset
-      str = str.gsub(/\342\200\276/n) {
+      str = str.gsub(/\u203E/) {
 	'~'
       }
-      str = str.gsub(/([^ 0-9A-Za-z_.\/-]+)/n) {
+      str = str.gsub(/([^ 0-9A-Za-z_.\/-]+)/) {
 	'=' + $1.unpack('H2' * $1.size).join('=').upcase
       }
       return str
     end
 
     def self.decode(str)
-      str = str.gsub(/((?:=[0-9a-fA-F]{2})+)/n) {
+      str = str.gsub(/((?:=[0-9a-fA-F]{2})+)/) {
 	[$1.delete('=')].pack('H*')
       }
       str = str.to_filename_charset

@@ -58,7 +58,9 @@ module Qwik
     end
 
     def site_updated
-      pagelist_update
+      # act-pagelist may not be loaded in every configuration
+      # (for example the mailing list server tests).
+      pagelist_update if respond_to?(:pagelist_update)
       metadata_clear_cache
       archive_clear_cache
     end

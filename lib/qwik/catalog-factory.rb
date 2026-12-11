@@ -46,7 +46,7 @@ module Qwik
       files.each {|file|
 	if /(..)\.rb\z/ =~ file
 	  lang = $1
-	  require file
+	  require File.expand_path(file)
 	  catalogs[lang] = self.class.send("catalog_#{lang}")
 	end
       }

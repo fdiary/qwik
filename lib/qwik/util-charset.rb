@@ -1,36 +1,54 @@
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
 
 require 'kconv'
-require 'iconv'
+require 'qwik/compat/iconv'
 
 $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'
+require 'qwik/compat'
 
 class String
+  # ============================== conversion
+  #
+  # Ruby 1.8 treated Strings as byte sequences.  Ruby 1.9 and later
+  # attach an encoding to every String, so conversions have to be done
+  # explicitly with String#encode instead of the old kconv/iconv
+  # extensions.
+
+  # Decode a String which is known to be in +from+, and return it in
+  # +to+.  Invalid bytes and characters which cannot be represented in
+  # the destination encoding are replaced with '?', as the old Iconv
+  # wrapper in this file did.
+  def convert_charset(to, from, replace = '?')
+    out = Iconv.convert_with_replacement(to, from, self, replace)
+    return out
+  end
+
   # ============================== kconv
   def sjistoeuc
-    self.kconv(Kconv::EUC, Kconv::SJIS).set_euc
+    self.convert_charset('EUC-JP', 'Shift_JIS').set_euc
   end
 
   def euctosjis
-    self.kconv(Kconv::SJIS, Kconv::EUC).set_sjis
+    self.convert_charset('Shift_JIS', 'EUC-JP').set_sjis
   end
 
   def sjistojis
-    self.kconv(Kconv::JIS, Kconv::SJIS).set_jis
+    self.convert_charset('ISO-2022-JP', 'Shift_JIS').set_jis
   end
 
   def jistosjis
-    self.kconv(Kconv::SJIS, Kconv::JIS).set_sjis
+    self.convert_charset('Shift_JIS', 'ISO-2022-JP').set_sjis
   end
 
   def euctojis
-    self.kconv(Kconv::JIS, Kconv::EUC).set_jis
+    self.convert_charset('ISO-2022-JP', 'EUC-JP').set_jis
   end
 
   def jistoeuc
-    self.kconv(Kconv::EUC, Kconv::JIS).set_euc
+    self.convert_charset('EUC-JP', 'ISO-2022-JP').set_euc
   end
 
   # ============================== iconv
@@ -79,6 +97,19 @@ class String
   def guess_charset
     kconv_charset = Kconv::guess(self)
     charset = KCONV_TO_CHARSET[kconv_charset]
+    if charset.nil? && kconv_charset.is_a?(Encoding)
+      # Recent versions of kconv return an Encoding instead of one of
+      # the old Kconv constants.
+      charset = case kconv_charset.name
+		when 'Windows-31J', 'Shift_JIS'	then 'Shift_JIS'
+		when 'UTF-8'			then 'UTF-8'
+		when 'EUC-JP'			then 'EUC-JP'
+		when 'ISO-2022-JP'		then 'ISO-2022-JP'
+		when 'US-ASCII'			then 'ASCII'
+		when 'UTF-16'			then 'UTF-16'
+		when 'UTF-32'			then 'UTF-32'
+		end
+    end
     if /\A\?/ =~ charset
       #p kconv_charset, charset
     end
@@ -133,8 +164,8 @@ class String
    #raise 'Undefined charset.' if self.charset.nil?
     self.guess_charset! if self.charset.nil?
     case self.charset
-    when 'ASCII';	return self
-    when 'UTF-8';	return self
+    when 'ASCII';	return self.dup.force_encoding(Encoding::US_ASCII)
+    when 'UTF-8';	return self.dup.force_encoding(Encoding::UTF_8)
     when 'Shift_JIS';	return self.sjistou8
     when 'EUC-JP';	return self.euctou8
     when 'ISO-2022-JP';	return self.jistou8
@@ -166,43 +197,45 @@ class Iconv
 
   def self.iconv_to_from(to, from, str)
     iconv = Iconv.new(to, from)
-    out = ''
+    out = ''.b
+    input = str.to_s.dup.force_encoding(Encoding::ASCII_8BIT)
     begin
-      out << iconv.iconv(str)
-    rescue Iconv::IllegalSequence => e	# FIXME: Merge with InvalidCharacter
-      out << e.success
-      ch, str = e.failed.split(//u, 2)
-      out << UNKNOWN_CHARACTER
-      retry
-    rescue Iconv::InvalidCharacter => e
-      out << e.success
-      ch, str = e.failed.split(//u, 2)
-      out << UNKNOWN_CHARACTER
+      out << iconv.iconv(input).b
+    rescue Iconv::IllegalSequence, Iconv::InvalidCharacter => e
+      out << e.success.b
+      ch, input = Iconv.consume_one(e.failed, Encoding.find(from))
+      out << UNKNOWN_CHARACTER.b
       retry
     end
     out.set_charset(to)
-    return out
+    return out.force_encoding(Iconv.encoding_for(to))
   end
 
   def self.iconv_to_utf8(from, str)
     to = 'UTF-8'
-    iconv = Iconv.new(from, to)
-    out = ''
+    iconv = Iconv.new(to, from)
+    out = ''.b
+    input = str.to_s.dup.force_encoding(Encoding::ASCII_8BIT)
     begin
-      out << iconv.iconv(str)
-    rescue Iconv::IllegalSequence => e
-      out << e.success
-      ch, str = e.failed.split(//u, 2)
-      if respond_to?(:unknown_unicode_handler)
-	u = ch.unpack('U').first
-	out << unknown_unicode_handler(u)
+      out << iconv.iconv(input).b
+    rescue Iconv::IllegalSequence, Iconv::InvalidCharacter => e
+      out << e.success.b
+      ch, input = Iconv.consume_one(e.failed, Encoding.find(from))
+      u = nil
+      begin
+        u = ch.dup.force_encoding(Encoding.find(from)).unpack('U').first
+      rescue ArgumentError
+        u = nil
+      end
+      if u && respond_to?(:unknown_unicode_handler)
+        out << unknown_unicode_handler(u).b
       else
-	out << UNKNOWN_CHARACTER
+        out << UNKNOWN_CHARACTER.b
       end
       retry
     end
     out.set_charset(to)
-    return out
+    return out.force_encoding(Encoding::UTF_8)
   end
 
   def self.unknown_unicode_handler (u)

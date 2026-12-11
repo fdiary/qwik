@@ -16,18 +16,21 @@ module Test
     module UI
       module Console
         class TestRunner
+	  # In recent test-unit, output_single(something, color, level)
+	  # takes the color as the second argument, so pass the level
+	  # as the third one.
 	  alias :org_test_started :test_started
           def test_started(name)
-            output_single("#{name}: ", VERBOSE)
+            output_single("#{name}: ", nil, VERBOSE)
 	    $test_unit_start_time = Time.now
           end
 
 	  alias :org_test_finished :test_finished
           def test_finished(name)
-            output_single('.', PROGRESS_ONLY) unless @displayed
+            output_single('.', nil, PROGRESS_ONLY) unless @displayed
 	    elapsed_time = Time.now - $test_unit_start_time
 	    str = sprintf(' (%0.02f)', elapsed_time)
-            output_single(str, VERBOSE) unless @displayed
+            output_single(str, nil, VERBOSE) unless @displayed
             nl(VERBOSE)
             @displayed = false
           end
@@ -40,6 +43,25 @@ module Test
       alias ok_eq assert_equal
       alias eq assert_equal
       alias is assert_equal
+    end
+  end
+end
+
+module Test
+  module Unit
+    module Assertions
+      # Ruby 1.8's test/unit accepted any object as an assertion message.
+      # Modern test-unit only accepts Strings, Procs or AssertionMessage
+      # objects, so convert the old style messages before delegating.
+      alias __qwik_original_assert assert
+      def assert(object = NOT_SPECIFIED, message = nil, &block)
+        if !message.nil? && !message.is_a?(String) &&
+            !message.is_a?(Proc) &&
+            !(defined?(AssertionMessage) && message.is_a?(AssertionMessage))
+          message = message.to_s
+        end
+        __qwik_original_assert(object, message, &block)
+      end
     end
   end
 end

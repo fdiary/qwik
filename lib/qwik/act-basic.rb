@@ -1,4 +1,4 @@
-# -*- coding: shift_jis -*-
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -229,7 +229,7 @@ This is {{br}} a test.
     IGNORE_PLUGINS = [/\Aring_/, /\Amodulobe_/]
     def plugin_list
       return self.methods.grep(/\Aplg_/).map {|name|
-	name.sub(/\Aplg_/) {''}
+	name.to_s.sub(/\Aplg_/) {''}
       }.reject {|name|
 	IGNORE_PLUGINS.any? {|re| re =~ name }
       }.sort

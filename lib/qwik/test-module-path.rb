@@ -72,7 +72,11 @@ class Pathname
       end
 
       if f.exist?
-	f.unlink
+	begin
+	  f.unlink
+	rescue Errno::ENOENT
+	  # A background thread may have removed it.
+	end
       end
     }
   end

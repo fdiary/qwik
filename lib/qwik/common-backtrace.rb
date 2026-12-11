@@ -87,7 +87,7 @@ if defined?($test) && $test
       t_without_testmode {
 	page.store '{{_qwik_test_for_raise_exception}}'
 	res = session '/test/1.html'
-	assert_text(/\Aundefined local variable or method `no_such_local_variable' for #<Qwik::Action:/, 'h3')
+	assert_text(/\Aundefined local variable or method `no_such_local_variable' for (?:#<Qwik::Action:|an instance of Qwik::Action)/, 'h3')
       }
     end
   end

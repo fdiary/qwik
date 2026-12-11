@@ -1,3 +1,4 @@
+# -*- coding: cp932 -*-
 #
 # Copyright (C) 2003-2006 Kouichirou Eto
 #     All rights reserved.

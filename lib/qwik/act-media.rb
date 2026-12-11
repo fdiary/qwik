@@ -342,9 +342,9 @@ module Qwik
       if arg.kind_of? String
 	@str = arg
 	ar = @str.split(/:/)
-	@sec = ar.pop
-	@min = ar.pop
-	@hour = ar.empty? ? 0 : ar.pop
+	@sec = (ar.pop || 0).to_i
+	@min = (ar.pop || 0).to_i
+	@hour = (ar.empty? ? 0 : ar.pop).to_i
       end
       # start 2000/01/01 00:00
       @t = Time.gm(2000, 1, 1, @hour, @min, @sec, 0)

@@ -42,6 +42,10 @@ module Qwik
 	snippet = ""
 
 	queries.each {|query|
+	  query = query.dup
+	  if query.encoding == Encoding::ASCII_8BIT
+	    query.force_encoding(Encoding::Windows_31J)
+	  end
 	  regexp = Regexp.new(Regexp.escape(query),
                               Regexp::IGNORECASE|Regexp::MULTILINE)
 	  md = regexp.match(str)

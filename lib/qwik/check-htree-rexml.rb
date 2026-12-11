@@ -1,3 +1,4 @@
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -9,6 +10,22 @@ $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'
 require 'qwik/testunit'
 
 class CheckHTree < Test::Unit::TestCase
+  # REXML's formatter sorts attributes by name, while the expected
+  # strings below were written for the arbitrary Hash order of
+  # Ruby 1.8.  Sort the attributes of both strings before comparing so
+  # that the check tests the tree contents, not the formatter order.
+  def sort_attributes(str)
+    str.gsub(/<[a-zA-Z][^<>]*>/) {|tag|
+      next tag unless tag.include?('=')
+      m = /\A<([^\s<>\/]+)(.*?)(\s*\/?)>\z/m.match(tag)
+      next tag if m.nil?
+      name, attrs, close = m[1], m[2], m[3]
+      parts = attrs.scan(/\s+[^\s=<>]+=(?:'[^']*'|"[^"]*")/)
+      next tag if parts.empty?
+      "<#{name}#{parts.sort.join}#{close}>"
+    }
+  end
+
   def test_htree_to_rexml
     str = '<p>あ</p>'
     ok_eq("\202\240", 'あ') # Kanji code is SJIS.
@@ -30,7 +47,7 @@ EOT
     e = <<'EOT'
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"><html xmlns='http://www.w3.org/1999/xhtml'><head id='header'><title>新規作成</title><link href='/.theme/base.css' rel='stylesheet' type='text/css' media='screen,tv'/><link href='/.theme/qwiksystem/qwiksystem.css' rel='stylesheet' type='text/css' media='screen,tv'/><meta name='ROBOTS' content='NOINDEX,NOFOLLOW'/><meta content='0; url=FirstPage.edit' http-equiv='Refresh'/></head><body><div class='container'><div class='header'><div><div><h1 id='view_title'>新規作成</h1></div></div></div><div class='update day'><div class='form'><div class='msg' id='msg'><h2>新規作成</h2><p>新規ページを作成しました</p><p><a href='FirstPage.edit'>新規ページを編集</a>してください。</p><p><a href='FirstPage.edit'>FirstPage.edit</a></p></div></div></div><div class='update day'><div class='comment'/></div></div></body></html>
 EOT
-    ok_eq(e, r.to_s)
+    ok_eq(sort_attributes(e), sort_attributes(r.to_s))
 
     e = <<'EOT'
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">

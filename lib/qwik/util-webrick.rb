@@ -92,6 +92,16 @@ module WEBrick
     end
     module_function :parse_header
 
+    # unescape_form returns a binary String when the value contained
+    # percent escapes.  Historically query values are in the page
+    # charset, so tag them with the default external encoding.
+    def force_page_encoding(str)
+      if str.encoding == Encoding::ASCII_8BIT
+	str = str.dup.force_encoding(Encoding.default_external)
+      end
+      return str
+    end
+
     undef parse_query
     # FIXME: it should be deleted if WEBRick fix the problem
     def parse_query(str)
@@ -100,8 +110,8 @@ module WEBrick
         str.split(/[&;]/).each{|x|
           key, val = x.split(/=/,2)
 	  next if key.nil?
-          key = unescape_form(key)
-          val = unescape_form(val.to_s)
+          key = force_page_encoding(unescape_form(key))
+          val = force_page_encoding(unescape_form(val.to_s))
           val = FormData.new(val)
           val.name = key
           if query.has_key?(key)
@@ -114,6 +124,7 @@ module WEBrick
       query
     end
     module_function :parse_query
+    module_function :force_page_encoding
   end
 end
 

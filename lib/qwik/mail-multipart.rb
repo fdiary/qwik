@@ -1,3 +1,4 @@
+# -*- coding: cp932 -*-
 #
 # Copyright (C) 2002-2004 Satoru Takabayashi <satoru@namazu.org> 
 # Copyright (C) 2003-2006 Kouichirou Eto
@@ -77,9 +78,11 @@ module QuickML
 	fdesc.sub!(/\A\"/, '')
 	fdesc.sub!(/\"\z/, '')
 
-	# FIXME: It is not sure that the filename is encoded in JIS.
-	# FIXME: It is using nkf for decode MIME encode.
-	str = fdesc.set_mail_charset.to_page_charset
+	# Decode RFC 2047 encoded words (and continuation lines), then
+	# convert the filename to UTF-8 for the page charset.
+	str = fdesc
+	str = Mail.join_lines(str) if Mail.multiline?(str)
+	str = SubjectDecoder.decode(str)
 	str = str.to_filename_charset
 
 	return str

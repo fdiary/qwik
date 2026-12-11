@@ -163,9 +163,12 @@ module TestSession
     org_debug = @config.debug
     @config[:test]  = false
     @config[:debug] = false
-    yield
-    @config[:test]  = org_test
-    @config[:debug] = org_debug
+    begin
+      yield
+    ensure
+      @config[:test]  = org_test
+      @config[:debug] = org_debug
+    end
   end
 
   def t_with_site(sitename)

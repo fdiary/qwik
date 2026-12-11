@@ -12,22 +12,42 @@ module Qwik
 
       return if running_path.exist?
 
-      Thread.new {
+      update = proc {
         running_path.write("running")
 
-        ar = []
-        list = @site.date_list
-        list.reverse.each {|page|
-          key = page.key
-          time = page.mtime.to_i
-          title = page.get_title
-          ar << [key, time, title]
-        }
-        dat = Marshal.dump(ar)
-        pagelist_path.write(dat)
-
-        running_path.unlink if running_path.exist?
+        begin
+          ar = []
+          list = @site.date_list
+          # Remember the state of the pages we are about to read, so a
+          # concurrent update cannot publish stale data over a newer
+          # cache.
+          stamps = list.map {|page| [page, page.mtime] }
+          list.reverse.each {|page|
+            key = page.key
+            time = page.mtime.to_i
+            title = page.get_title
+            ar << [key, time, title]
+          }
+          if stamps.all? {|page, mtime| page.mtime == mtime }
+            dat = Marshal.dump(ar)
+            pagelist_path.write(dat)
+          end
+        ensure
+          begin
+            running_path.unlink if running_path.exist?
+          rescue Errno::ENOENT
+            # Another thread (or the test teardown) removed it.
+          end
+        end
       }
+
+      if defined?($test) && $test
+	# Tests expect the list to be rebuilt before they read it, and
+	# the old Ruby 1.8 scheduler effectively behaved that way.
+	update.call
+      else
+	Thread.new(&update)
+      end
     end
 
     def pagelist_get

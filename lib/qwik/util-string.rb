@@ -1,8 +1,12 @@
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
 
-require 'md5'
+require 'qwik/compat'
+require 'digest/md5'
+
+MD5 = Digest::MD5 unless defined?(MD5)
 
 $LOAD_PATH << 'compat' unless $LOAD_PATH.include? 'compat'
 require 'base64'
@@ -47,19 +51,24 @@ class String
   # ============================== escape
   # Copied from cgi.rb
   def escape
-    return self.gsub(/([^ a-zA-Z0-9_.-]+)/n) {
+    bytes = self.dup.force_encoding(Encoding::ASCII_8BIT)
+    out = bytes.gsub(/([^ a-zA-Z0-9_.-]+)/n) {
       '%' + $1.unpack('H2' * $1.size).join('%').upcase
     }.tr(' ', "+")
+    return out.force_encoding(self.encoding)
   end
 
   def unescape
-    return self.tr("+", ' ').gsub(/((?:%[0-9a-fA-F]{2})+)/n) {
+    bytes = self.dup.force_encoding(Encoding::ASCII_8BIT)
+    out = bytes.tr("+", ' ').gsub(/((?:%[0-9a-fA-F]{2})+)/n) {
       [$1.delete('%')].pack('H*')
     }
+    return out.force_encoding(self.encoding)
   end
 
   def unescapeHTML
-    return self.gsub(/&(.*?);/n) {
+    bytes = self.dup.force_encoding(Encoding::ASCII_8BIT)
+    out = bytes.gsub(/&(.*?);/n) {
       match = $1.dup
       case match
       when /\Aamp\z/ni	then "&"
@@ -70,24 +79,32 @@ class String
 	"&#{match};"
       end
     }
+    return out.force_encoding(self.encoding)
+  end
+
+  def mb_encoding
+    case self.charset || self.guess_charset
+    when 'UTF-8';       return Encoding::UTF_8
+    when 'Shift_JIS';   return Encoding::Windows_31J
+    when 'EUC-JP';      return Encoding::EUC_JP
+    end
+    return nil
   end
 
   def mb_length
-    case self.charset || self.guess_charset
-    when 'UTF-8';       return self.split(//u).length
-    when 'Shift_JIS';   return self.split(//s).length
-    when 'EUC-JP';      return self.split(//e).length
-    end
-    return self.length
+    enc = mb_encoding
+    return length if enc.nil?
+    str = self.dup.force_encoding(enc)
+    return length if ! str.valid_encoding?
+    return str.chars.length
   end
 
   def mb_substring(s,e)
-    case self.charset || self.guess_charset
-    when 'UTF-8';       return self.split(//u)[s...e].to_s
-    when 'Shift_JIS';   return self.split(//s)[s...e].to_s
-    when 'EUC-JP';      return self.split(//e)[s...e].to_s
-    end
-    return self[s...e]
+    enc = mb_encoding
+    return self[s...e] if enc.nil?
+    str = self.dup.force_encoding(enc)
+    return self[s...e] if ! str.valid_encoding?
+    return str.chars[s...e].to_s
   end
  
   # Copied from gonzui-0.1
@@ -99,8 +116,9 @@ class String
     '>' => "&gt;",
   }
   def escapeHTML
-    string = self
-    return string.gsub(/[&"<>]/n) {|x| EscapeTable[x] }
+    string = self.dup.force_encoding(Encoding::ASCII_8BIT)
+    out = string.gsub(/[&"<>]/n) {|x| EscapeTable[x] }
+    return out.force_encoding(self.encoding)
   end
 end
 

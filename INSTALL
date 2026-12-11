@@ -1,6 +1,7 @@
 * Requirements
 
-- ruby 1.8.4 or higher
+- ruby 3.0 or higher (tested with ruby 3.3)
+- the htree and rubyzip gems
 
 * Install
 

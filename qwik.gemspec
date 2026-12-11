@@ -19,7 +19,10 @@ spec = Gem::Specification.new do |s|
   s.files.concat %w(ChangeLog Makefile NEWS README)
   s.require_path = 'lib'
   s.autorequire = 'qwik/qwik'
-  s.required_ruby_version = '>= 1.8.2'
+  s.required_ruby_version = '>= 3.0'
+
+  s.add_dependency 'htree'
+  s.add_dependency 'rubyzip'
 
   s.bindir = 'bin'
   s.executables = %w(quickml-ctl quickml-server qwikweb-adduser qwikweb-ctl qwikweb-incgen qwikweb-makesite qwikweb-server qwikweb-showpassword qwikweb-watchlog)
@@ -32,6 +35,6 @@ spec = Gem::Specification.new do |s|
 end
 
 if $0==__FILE__
-  Gem::manage_gems
-  Gem::Builder.new(spec).build
+  require 'rubygems/package'
+  Gem::Package.build(spec)
 end

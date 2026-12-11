@@ -40,7 +40,7 @@ module Qwik
 
       if config.ssl || config.test
 	# BUG: ssl can not send data as stream.
-	res.body = local_path.read
+	res.body = local_path.binread
       else
 	res.body = open(local_path.to_s, 'rb')
       end
@@ -70,7 +70,7 @@ module Qwik
       res['Content-Disposition'] = "attachment; filename=\"#{filename}\""
 
       if test
-	res.body = local_path.read
+	res.body = local_path.binread
       else
 	res.body = open(local_path.to_s, 'rb')
       end
@@ -83,7 +83,7 @@ module Qwik
       end
       res['Content-Type'] = mtype
       res['Content-Disposition'] = ' attachment; filename='+dfilename
-      res.body = local_path.read
+      res.body = local_path.binread
     end
 
     private

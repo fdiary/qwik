@@ -8,7 +8,7 @@ $LOAD_PATH << 'compat' unless $LOAD_PATH.include? 'compat'
 begin
   require 'diff'
 rescue LoadError
-  require 'algorithm/diff'
+  require 'qwik/compat/diff'
 end
 
 $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'

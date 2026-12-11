@@ -1,11 +1,10 @@
-# -*- coding: shift_jis -*-
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
 
-$LOAD_PATH << 'compat' unless $LOAD_PATH.include? 'compat'
 begin
-  require 'zip/zip'
+  require 'zip'
   $have_zip = true
 rescue LoadError
   $have_zip = false
@@ -107,7 +106,7 @@ as the static Web pages.
       zip_filename = "#{sitename}.zip"
       zip_file = site_cache_path + zip_filename
 
-      Zip::ZipOutputStream.open(zip_file.to_s) {|zos|
+      Zip::OutputStream.open(zip_file.to_s) {|zos|
 	site.each_all {|page|
 	  add_page(site, action, zos, site_cache_path, page)
 	}
@@ -144,10 +143,30 @@ as the static Web pages.
       end
     end
 
-    def self.add_entry(zos, filename, content, mtime = Time.new)
-      e = Zip::ZipEntry.new('', filename, '', '', 0,0,
-                            Zip::ZipEntry::DEFLATED, 0, mtime)
-      zos.put_next_entry(e)
+    # rubyzip 2.x and 3.x have different Zip::Entry.new interfaces.
+    ZIP_ENTRY_VERSION = (defined?(Zip::VERSION) ? Zip::VERSION : '0').
+      to_s.split('.').first.to_i
+
+    def self.new_zip_entry(filename, mtime = Time.now)
+      if 3 <= ZIP_ENTRY_VERSION
+	Zip::Entry.new('', filename,
+		       :comment => '', :extra => '',
+		       :compressed_size => 0, :crc => 0,
+		       :compression_method => Zip::Entry::DEFLATED,
+		       :size => 0, :time => mtime)
+      else
+	time = mtime
+	if defined?(Zip::DOSTime) && time.is_a?(Time) &&
+	    !time.is_a?(Zip::DOSTime)
+	  time = Zip::DOSTime.from_time(time)
+	end
+	Zip::Entry.new('', filename, '', '', 0, 0,
+		       Zip::Entry::DEFLATED, 0, time)
+      end
+    end
+
+    def self.add_entry(zos, filename, content, mtime = Time.now)
+      zos.put_next_entry(new_zip_entry(filename, mtime))
       zos.write(content)
     end
 
@@ -184,7 +203,7 @@ as the static Web pages.
 
       ar.each {|b|
 	add_entry(zos, "#{site.sitename}/.theme/#{b}",
-		  "#{theme_dir}/#{b}".path.read)
+		  "#{theme_dir}/#{b}".path.binread)
       }
     end
   end
@@ -249,7 +268,7 @@ if defined?($test) && $test
       'testtemp.zip'.path.write(str)
 
       list = []
-      Zip::ZipInputStream.open('testtemp.zip') {|zis|
+      Zip::InputStream.open('testtemp.zip') {|zis|
 	while e = zis.get_next_entry
 	  list << e.name
 	end
@@ -304,7 +323,7 @@ test/1-presen.html
 	eq false, list.include?(file)
       }
 
-      Zip::ZipInputStream.open('testtemp.zip') {|zis|
+      Zip::InputStream.open('testtemp.zip') {|zis|
 	while e = zis.get_next_entry
 	  e_name = File.basename(e.name,'.txt')
 	  if mtime.has_key? e_name
@@ -339,28 +358,26 @@ test/1-presen.html
 
       file = 'test.zip'
       time = Time.now - (60*60*24) # yesterday
-      Zip::ZipOutputStream.open(file) {|zos|
+      Zip::OutputStream.open(file) {|zos|
 	zos.put_next_entry('test/test.txt')
 	zos.print('test')
 
-#     Signature of Zip::ZipEntry.new()
+#     Signature of Zip::Entry.new()
 # 	new(zipfile = "", name = "", comment = "", extra = "",
 # 	    compressed_size = 0, crc = 0,
 # 	    compression_method = ZipEntry::DEFLATED, size = 0,
 # 	    time = Time.now)   
 
-	e = Zip::ZipEntry.new('', 'test2.txt', '', '',
-			      0, 0, 
-			      Zip::ZipEntry::DEFLATED, 0, time)
+	e = Qwik::SiteArchive.new_zip_entry('test2.txt', time)
 	zos.put_next_entry(e)
 	zos.print('test2')
       }
 
-      zip = file.path.open {|f| f.read }
+      zip = file.path.binread
       assert_match(/\APK/, zip)
       assert_match(/test.txt/, zip)
 
-      Zip::ZipInputStream.open(file) {|zis|
+      Zip::InputStream.open(file) {|zis|
 	e = zis.get_next_entry
 	ok_eq('test/test.txt', e.name)
 	ok_eq('test', zis.read)

@@ -1,4 +1,4 @@
-# -*- coding: shift_jis -*-
+# -*- coding: cp932 -*-
 # Copyright (C) 2008 National Institute of
 #                    Advanced Industrial Science and Technology (AIST)
 # All rights reserved.

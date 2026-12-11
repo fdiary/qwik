@@ -1,3 +1,4 @@
+# -*- coding: cp932 -*-
 # Copyright (C) 2003-2006 Kouichirou Eto, All rights reserved.
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
@@ -260,7 +261,7 @@ http://ring.sfc.keio.ac.jp/.getpass?mail=#{guest_mail}
       ar = page.wikidb.hash.to_a
 
       dl = [:dl]
-      ar.reverse.each {|k, v|
+      ar.each {|k, v|
 	guest_mail = k
 	guest_name, host_mail, message, time = v
 	ymd = ''

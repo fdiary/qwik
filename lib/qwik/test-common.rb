@@ -3,6 +3,9 @@
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
 
 $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'
+
+# qwikWeb's test suite uses dates which were written for JST.
+ENV['TZ'] = 'Asia/Tokyo'
 require 'pp'
 require 'qwik/qp'
 require 'qwik/testunit'
