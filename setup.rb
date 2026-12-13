@@ -1113,7 +1113,7 @@ end   # class ToplevelInstallerMulti
 
 class Installer
 
-  FILETYPES = %w( bin lib ext data conf man )
+  FILETYPES = %w( bin lib data conf man )
 
   include FileOperations
   include HookScriptAPI

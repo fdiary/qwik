@@ -6,13 +6,6 @@ $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'
 require 'qwik/util-string'
 
 $LOAD_PATH << '../../ext' unless $LOAD_PATH.include?('../../ext')
-begin
-  require 'xmlformatter.so'
-  $have_xmlformatter_so = true
-rescue LoadError
-  #p "No extention.  Use Ruby version."
-  $have_xmlformatter_so = false
-end
 
 module Qwik
   class RB_XMLFormatter
@@ -121,15 +114,7 @@ class Array
     result
   end
 
-  # You can not specify indent in c_formt_xml.
-  def c_format_xml
-    formatter = Gonzui::XMLFormatter.new
-    result = formatter.format(self)
-    result
-  end
-
   def format_xml
-    return self.c_format_xml if $have_xmlformatter_so
     return self.rb_format_xml
   end
 end
