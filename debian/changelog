@@ -1,3 +1,10 @@
+qwik (0.8.4.4-0.1) unstable; urgency=low
+
+  * Non-maintainer upload to solve release goal.
+  * Add LSB dependency header to init.d scripts (Closes: #470109).
+
+ -- Petter Reinholdtsen <pere@debian.org>  Sat, 29 Mar 2008 10:30:52 +0100
+
 qwik (0.8.4.4) unstable; urgency=low
 
   * debian/rules: Avoid Bash features (curry braces). Closes: #389559.
