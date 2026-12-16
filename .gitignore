@@ -1,0 +1,7 @@
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/qwik/
+debian/*.substvars
+debian/*.debhelper
+lib/qwik/quickml.log
