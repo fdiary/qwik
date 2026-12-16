@@ -43,12 +43,9 @@ module QuickML
       remove_pid_file(@config.ml_pid_file)
     end
 
+    # Called from a signal handler, so only set a flag.  The accept
+    # loop polls it with IO.select.
     def shutdown
-      begin
-	@server.shutdown
-      rescue Errno::ENOTCONN
-        p 'Already disconnected.'
-      end
       @status = :shutdown
     end
 
@@ -58,21 +55,33 @@ module QuickML
       running_sessions = []
       @status = :running
       while @status == :running
-	begin 
-	  t = Thread.new(@server.accept) {|s|
-	    process_session(s)
-	  }
-	  t.abort_on_exception = true
-	  running_sessions.push(t)
-	rescue Errno::ECONNABORTED # caused by @server.shutdown
-	rescue Errno::EINVAL
+	begin
+	  # The timeout lets us notice a shutdown request even when no
+	  # connection arrives.
+	  next unless IO.select([@server], nil, nil, 1)
+	  socket = @server.accept
+	rescue Errno::ECONNABORTED, Errno::EINVAL
+	  sleep(0.1)	# Do not spin.
+	  next
+	rescue IOError, Errno::EBADF
+	  break
 	end
+	break if @status == :shutdown
+	t = Thread.new(socket) {|s|
+	  process_session(s)
+	}
+	t.abort_on_exception = true
+	running_sessions.push(t)
 	running_sessions.delete_if {|t| t.status == false }
 	if running_sessions.length >= @config.max_threads
 	  ThreadsWait.new(running_sessions).next_wait
 	end
       end
       running_sessions.each {|t| t.join }
+      begin
+	@server.close unless @server.closed?
+      rescue IOError
+      end
     end
 
     def process_session (socket)

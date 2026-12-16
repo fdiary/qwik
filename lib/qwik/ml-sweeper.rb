@@ -16,27 +16,31 @@ module QuickML
     def initialize (config)
       @config = config
       @status = :safe
+      @stopped = false
       @logger = @config.logger
     end
 
     def start
       @logger.vlog 'Sweeper started'
-      loop {
+      until @stopped
 	sleep(@config.sweep_interval)
+	break if @stopped
 	begin
 	  sweep
 	rescue Exception => e
 	  @logger.log "Unknown Sweep Error: #{e.class}: #{e.message}"
 	  @logger.log e.backtrace
+	ensure
+	  @status = :safe
 	end
-      }
+      end
+      @logger.vlog 'Sweeper shutdown'
     end
 
     def shutdown
-      until @status == :safe
-	sleep(0.5)
-      end
-      @logger.vlog 'Sweeper shutdown'
+      @stopped = true
+      # Wait for a sweep in progress.
+      sleep(0.1) while @status == :sweeping
     end
 
     private

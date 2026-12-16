@@ -51,8 +51,8 @@ module QuickML
 
       server  = Server.new(config)
       sweeper = Sweeper.new(config)
-      trap(:TERM) { server.shutdown; sweeper.shutdown }
-      trap(:INT)  { server.shutdown; sweeper.shutdown }
+      trap(:TERM) { server.shutdown }
+      trap(:INT)  { server.shutdown }
       if Signal.list.key?("HUP")
         trap(:HUP)  { config.logger.reopen }
       end
@@ -65,6 +65,7 @@ module QuickML
       end
 
       server.start
+      sweeper.shutdown
     end
 
     private

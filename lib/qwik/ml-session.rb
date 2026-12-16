@@ -110,7 +110,10 @@ module QuickML
       until @socket.closed?
 	begin
 	  mail = Mail.new
-	  receive_mail(mail)
+	  if ! receive_mail(mail)
+	    close		# EOF from the client.
+	    break
+	  end
 	  if mail.valid?
 	    processor = Processor.new(@config, mail)
 	    processor.process
@@ -130,7 +133,7 @@ module QuickML
       while line = @socket.safe_gets
 	line = line.xchomp
 	command, arg = line.split(/\s+/, 2)
-	return if command.nil? || command.empty?
+	next if command.nil? || command.empty?
 	command = command.downcase.intern  # 'HELO' => :helo
 	if COMMAND_TABLE.include?(command)
 	  @logger.vlog "Command: #{line}"
@@ -139,8 +142,9 @@ module QuickML
 	  @logger.vlog "Unknown SMTP Command: #{command} #{arg}"
 	  @socket.puts '502 Error: command not implemented'
 	end
-	break if command == :quit or command == :data
+	return true if command == :quit or command == :data
       end
+      return false	# EOF
     end
 
     def helo (mail, arg)
