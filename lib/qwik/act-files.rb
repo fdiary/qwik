@@ -683,20 +683,20 @@ if defined?($test) && $test
       page = @site.create_new
       page.store('t')
 
-      # Put a file.
+      # Put a file with a character which is not allowed in a path.
       res = session('POST /test/1.files') {|req|
-	req.query.update('content'=>t_make_content('t!.txt', 't'))
+	req.query.update('content'=>t_make_content('t:.txt', 't'))
       }
       ok_title('File attachment completed')
 
       # Download the file.
-      res = session('/test/1.download/t!.txt')
-      ok_eq("attachment; filename=\"t!.txt\"", res['Content-Disposition'])
+      res = session('/test/1.download/t:.txt')
+      ok_eq("attachment; filename=\"t:.txt\"", res['Content-Disposition'])
       ok_eq('t', res.body)
 
       # Download by files extension.
-      res = session('/test/1.files/t!.txt')
-      ok_eq("attachment; filename=\"t!.txt\"", res['Content-Disposition'])
+      res = session('/test/1.files/t:.txt')
+      ok_eq("attachment; filename=\"t:.txt\"", res['Content-Disposition'])
       ok_eq('t', res.body)
     end
 

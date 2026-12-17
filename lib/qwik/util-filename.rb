@@ -43,11 +43,17 @@ module Qwik
       return File.extname(filename).sub(/\A\./, '')
     end
 
-    ALLOWABLE_CHARACTERS_FOR_PATH_RE = /\A[\/ 0-9A-Za-z_.-]+\z/
+    # Characters which are not allowed in a path component or in a
+    # Content-Disposition header: path separators, NUL and control
+    # characters (including CR/LF).  Non-ASCII characters are fine;
+    # filenames are UTF-8 nowadays.
+    DISALLOWABLE_CHARACTERS_FOR_PATH_RE = /[\/\\:\x00-\x1f\x7f]/
 
     def self.allowable_characters_for_path?(f)
-      return true if ALLOWABLE_CHARACTERS_FOR_PATH_RE =~ f
-      return false
+      return false if f.nil?
+      return false unless f.valid_encoding?
+      return false if DISALLOWABLE_CHARACTERS_FOR_PATH_RE =~ f
+      return true
     end
 
     private
@@ -104,7 +110,13 @@ if defined?($test) && $test
       ok_eq(false,  c.allowable_characters?('t/t'))
 
       # test_allowable_characters_for_path?
-      ok_eq(true,  c.allowable_characters_for_path?('t/t'))
+      ok_eq(true,  c.allowable_characters_for_path?('t'))
+      ok_eq(true,  c.allowable_characters_for_path?('t t.txt'))
+      ok_eq(true,  c.allowable_characters_for_path?("あ.txt"))
+      ok_eq(false, c.allowable_characters_for_path?('t/t'))
+      ok_eq(false, c.allowable_characters_for_path?("t\\t"))
+      ok_eq(false, c.allowable_characters_for_path?("t:t"))
+      ok_eq(false, c.allowable_characters_for_path?("t\nt"))
 
       # test_extname
       ok_eq('txt',  c.extname('t.txt'))
