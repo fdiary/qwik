@@ -5,3 +5,4 @@ debian/qwik/
 debian/*.substvars
 debian/*.debhelper
 lib/qwik/quickml.log
+MANIFEST
