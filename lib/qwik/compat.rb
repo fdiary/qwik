@@ -197,9 +197,8 @@ begin
   require 'kconv'
 
   class String
-    # kconv tags its result as Shift_JIS, while qwikWeb's own string
-    # literals are Windows-31J.  Use the same superset as the literals so
-    # that regexp and concatenation operations stay compatible.
+    # kconv tags its result as Shift_JIS.  Use Windows-31J (the CP932
+    # superset) so that the result can be converted back reliably.
     def tosjis
       Kconv.kconv(self, Kconv::SJIS).force_encoding(Encoding::Windows_31J)
     end
@@ -210,10 +209,11 @@ end
 begin
   require 'rexml/text'
 
-  # REXML validates text with UTF-8 regular expressions.  qwikWeb feeds
-  # it Shift_JIS bytes (through the htree gem), which Ruby 1.8 accepted
-  # because regular expressions worked on bytes.  Validate a UTF-8 copy
-  # instead of raising, and leave the original String untouched.
+  # REXML validates text with UTF-8 regular expressions.  qwikWeb can
+  # still feed it legacy Shift_JIS byte strings (old page data, htree
+  # input), which Ruby 1.8 accepted because regular expressions worked
+  # on bytes.  Validate a UTF-8 copy instead of raising, and leave the
+  # original String untouched.
   module REXMLTextCheckCompat
     def check(string, pattern = nil, doctype = nil)
       if string.is_a?(String) && !string.ascii_only? &&
