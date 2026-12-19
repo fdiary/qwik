@@ -19,9 +19,21 @@ module Qwik
   module AttachModule
     # FIXME: AttachModule#path should be private.
     def path(filename)
+      check_filename(filename)
       @attach_path.check_directory
       return @attach_path + Filename.encode(filename)
     end
+
+    # Reject names which would escape the attachment directory.
+    # An empty name means the directory itself.
+    def check_filename(filename)
+      name = filename.to_s
+      raise CanNotAccessParentDirectory if /\A[\/\\]/ =~ name
+      name.split(/[\/\\]/).each {|part|
+        raise CanNotAccessParentDirectory if part == '..'
+      }
+    end
+    private :check_filename
 
     def exist?(filename)
       return path(filename).exist?
@@ -198,10 +210,16 @@ if defined?($test) && $test
       ok_eq(false, files.exist?('t.txt'))
 
       # test_security
-#      path = files.path('t/t.txt') # ok
-#      assert_raise(Qwik::CanNotAccessParentDirectory) {
-#	path = files.path('../t.txt') # bad
-#      }
+      path = files.path('t/t.txt') # ok
+      assert_raise(Qwik::CanNotAccessParentDirectory) {
+	path = files.path('../t.txt') # bad
+      }
+      assert_raise(Qwik::CanNotAccessParentDirectory) {
+	path = files.path('/etc/passwd')
+      }
+      assert_raise(Qwik::CanNotAccessParentDirectory) {
+	path = files.path('t/../../t.txt')
+      }
 
       teardown_files(dir)
     end
