@@ -90,7 +90,12 @@ ARGV.each {|dir|
   force = $options[:force_legacy] || File.exist?(marker)
 
   Dir.glob(File.join(dir, '**', '*'), File::FNM_DOTMATCH).sort.each {|path|
-    next if ! File.file?(path)
+    begin
+      st = File.lstat(path)
+    rescue SystemCallError
+      next
+    end
+    next if ! st.file?	# Skip symlinks, directories, devices, ...
     next if File.basename(path) == MARKER
     next if path.split('/').include?('.cache')
     # Attached files are opaque user data; never convert them.
