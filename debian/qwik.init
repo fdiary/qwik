@@ -64,17 +64,17 @@ case "$1" in
 	 ;;
   stop)
     echo -n "Stopping $DESC: "
-    start-stop-daemon --oknodo --stop --quiet --name qwikweb-server
+    start-stop-daemon --oknodo --stop --quiet --name qwikweb-server --retry TERM/30/KILL/5
     echo "Stoped $WEBNAME."
-    start-stop-daemon --oknodo --stop --quiet --name quickml-server
+    start-stop-daemon --oknodo --stop --quiet --name quickml-server --retry TERM/30/KILL/5
     echo "Stoped $MLNAME."
     echo "Stoped $DESC." 
     ;;
   restart|force-reload)
     echo -n "Stopping $DESC: "
-    start-stop-daemon --oknodo --stop --quiet --name qwikweb-server
+    start-stop-daemon --oknodo --stop --quiet --name qwikweb-server --retry TERM/30/KILL/5
     echo "Stoped $WEBNAME."
-    start-stop-daemon --oknodo --stop --quiet --name quickml-server
+    start-stop-daemon --oknodo --stop --quiet --name quickml-server --retry TERM/30/KILL/5
     echo "Stoped $MLNAME."
     echo "Stoped $DESC." 
     echo -n "Starting $DESC: "
