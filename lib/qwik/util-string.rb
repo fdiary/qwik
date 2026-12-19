@@ -8,7 +8,6 @@ require 'digest/md5'
 
 MD5 = Digest::MD5 unless defined?(MD5)
 
-$LOAD_PATH << 'compat' unless $LOAD_PATH.include? 'compat'
 require 'base64'
 
 $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'

@@ -4,7 +4,6 @@
 
 require 'timeout'
 
-$LOAD_PATH << 'compat' unless $LOAD_PATH.include? 'compat'
 begin
   require 'diff'
 rescue LoadError

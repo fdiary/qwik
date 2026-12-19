@@ -2,7 +2,6 @@
 # This is free software with ABSOLUTELY NO WARRANTY.
 # You can redistribute it and/or modify it under the terms of the GNU GPL 2.
 
-$LOAD_PATH << 'compat' unless $LOAD_PATH.include? 'compat'
 begin
   require 'diff'
 rescue LoadError
