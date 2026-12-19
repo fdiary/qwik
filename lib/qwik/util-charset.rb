@@ -160,6 +160,13 @@ class String
     raise 'Unknown charset.'
   end
 
+  # Convert to UTF-8.  The source charset is the one set with
+  # set_charset, if known; otherwise it is guessed with kconv.
+  #
+  # Guessing is ambiguous: Shift_JIS data whose bytes happen to be valid
+  # UTF-8 is treated as UTF-8.  Callers which know that their data is
+  # legacy must set the charset first (qwikWeb does this for stored pages
+  # with a '.legacy_charset' marker).
   def to_utf8
     # Already UTF-8 text (for example a decoded mail header).  ASCII-only
     # strings are left to the charset guesser because they may still be
@@ -371,6 +378,23 @@ if defined?($test) && $test
       assert_equal "\342\200\276", "~".set_sjis.to_utf8	# annoying...
       #assert_equal "\343\200\234", "～".to_utf8
       #assert_equal "\343\200\234", "～".set_sjis.to_utf8
+    end
+
+    def test_utf8_guess
+      # UTF-8 text which kconv cannot guess (4 byte characters).
+      assert_equal "テスト😀", "テスト😀".to_utf8
+
+      # Legacy Shift_JIS data which is not valid UTF-8 is converted.
+      assert_equal 'あ', "あ".u8tosjis.to_utf8
+
+      # Ambiguous data: "\xC3\xA9" is valid EUC-JP, Shift_JIS and UTF-8.
+      # Without a charset, the guesser decides (EUC-JP here).
+      ambiguous = "\xC3\xA9".b
+      assert_equal '辿', ambiguous.to_utf8
+      # When the charset is known, it is used.
+      assert_equal '辿', ambiguous.set_charset('EUC-JP').to_utf8
+      assert_equal 'ﾃｩ', ambiguous.set_charset('Shift_JIS').to_utf8
+      assert_equal 'é', ambiguous.set_charset('UTF-8').to_utf8
     end
   end
 end
