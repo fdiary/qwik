@@ -7,7 +7,6 @@
 require 'pathname'
 require 'pp'
 require 'stringio'
-$KCODE = 'SJIS'
 
 class String
   def trim_line!

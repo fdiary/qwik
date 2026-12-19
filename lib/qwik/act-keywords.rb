@@ -106,7 +106,6 @@ end
 if $0 == __FILE__
   require 'qwik/test-common'
   $test = true
-      $KCODE = 's'
 end
 
 if defined?($test) && $test

@@ -8,7 +8,6 @@
 # the GNU General Public License version 2.
 #
 
-$KCODE = 's'	# FIXME: Remove $KCODE
 
 require 'fileutils'
 

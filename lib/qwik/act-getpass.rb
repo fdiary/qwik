@@ -262,7 +262,6 @@ http://example.com/test/.login?user=user@e.com&pass=95988593
       }
 
       mail = @action.generate_password_mail 'user@e.com'
-      $KCODE = "s"
       eq({:from=>"test@q.example.com", :to=>"user@e.com",
 	   :subject=>"パスワード : http://example.com",
 	   :content=>"このサイトにおけるユーザ名とパスワードです : http://example.com\n\nユーザ名:\tuser@e.com\nパスワード:\t95988593\n\nログインページにアクセスしてください : http://example.com/test/.login\n\n下記URLにアクセスすると、自動的にユーザー名とパスワードを入力します。\nhttp://example.com/test/.login?user=user@e.com&pass=95988593\n"

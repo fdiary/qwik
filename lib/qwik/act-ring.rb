@@ -7,7 +7,6 @@
 
 $LOAD_PATH.unshift '..' unless $LOAD_PATH.include? '..'
 
-$KCODE = 's'
 
 module Qwik
   class Action
