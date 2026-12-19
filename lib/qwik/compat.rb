@@ -114,13 +114,18 @@ class String
 
   # Concatenating Strings with different encodings used to be a simple
   # byte concatenation.  Modern Ruby raises instead, so fall back to the
-  # old behaviour when the encodings are incompatible.
+  # old behaviour when the encodings are incompatible and one side is
+  # binary data.  Mixing two real text encodings is a bug, so let it
+  # raise.
   unless method_defined?(:__qwik_original_plus)
     alias __qwik_original_plus +
     def +(other)
       __qwik_original_plus(other)
     rescue Encoding::CompatibilityError
       raise unless other.is_a?(String)
+      raise unless encoding == Encoding::ASCII_8BIT ||
+        other.encoding == Encoding::ASCII_8BIT
+      warn "incompatible encodings: #{encoding} + #{other.encoding}" if $DEBUG
       (b + other.b).force_encoding(encoding)
     end
   end
@@ -137,6 +142,9 @@ class String
   # Ruby 1.8 compared String objects as byte sequences.  Modern Ruby
   # considers the encoding too, which breaks comparisons between data
   # read from old Shift_JIS files and UTF-8 string literals.
+  #
+  # Note: eql?/hash are not changed, so byte-equal Strings with different
+  # encodings compare == but remain different Hash keys.
   unless method_defined?(:__qwik_original_eq)
     alias __qwik_original_eq ==
     def ==(other)
